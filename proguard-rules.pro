@@ -1,0 +1,5 @@
+-keep class org.avium.dialer.** { *; }
+-keep class android.telecom.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-dontwarn androidx.compose.**
+-dontwarn android.telecom.**

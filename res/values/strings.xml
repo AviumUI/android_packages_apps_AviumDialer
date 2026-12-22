@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone</string>
+
+    <!-- Navigation & Tabs -->
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_recents">Recents</string>
+    <string name="tab_contacts">Contacts</string>
+    <string name="search_placeholder">Search contacts &amp; places</string>
+    <string name="clear_search">Clear search</string>
+
+    <!-- Default Dialer & Permissions Banners -->
+    <string name="set_default_phone_title">Set as default Phone app</string>
+    <string name="set_default_phone_desc">Enable live call screens, call screening, and Live Updates status bar pills.</string>
+    <string name="set_default_phone_action">Set default</string>
+    <string name="permissions_required_title">Permissions needed</string>
+    <string name="permissions_required_desc">Grant Phone, Call Log, and Contacts access to view history and place calls.</string>
+    <string name="permissions_grant_action">Grant</string>
+    <string name="return_to_call">Return to call</string>
+    <string name="active_call_banner_subtitle">Tap to return to call</string>
+
+    <!-- Recents Filter Chips -->
+    <string name="filter_all">All</string>
+    <string name="filter_missed">Missed</string>
+    <string name="filter_outgoing">Outgoing</string>
+    <string name="filter_incoming">Incoming</string>
+    <string name="filter_blocked">Blocked</string>
+
+    <!-- Date Section Headers -->
+    <string name="section_today">Today</string>
+    <string name="section_yesterday">Yesterday</string>
+    <string name="section_earlier">Earlier</string>
+
+    <!-- Call Types & Status -->
+    <string name="call_type_incoming">Incoming</string>
+    <string name="call_type_outgoing">Outgoing</string>
+    <string name="call_type_missed">Missed</string>
+    <string name="call_type_rejected">Declined</string>
+    <string name="call_type_blocked">Blocked</string>
+    <string name="call_type_voicemail">Voicemail</string>
+    <string name="unknown_caller">Unknown</string>
+    <string name="private_number">Private number</string>
+    <string name="conference_call">Conference call</string>
+
+    <!-- Empty States -->
+    <string name="empty_recents_title">No recent calls</string>
+    <string name="empty_recents_subtitle">Your call history will appear here.</string>
+    <string name="empty_favorites_title">No favorite contacts</string>
+    <string name="empty_favorites_subtitle">Star contacts to keep them one tap away.</string>
+    <string name="empty_contacts_title">No contacts found</string>
+    <string name="empty_contacts_subtitle">Try another name or number, or add a new contact.</string>
+
+    <!-- Dialpad -->
+    <string name="open_dialpad">Open dialpad</string>
+    <string name="dialpad_call">Call</string>
+    <string name="dialpad_backspace">Delete</string>
+    <string name="dialpad_add_contact">Add to contacts</string>
+    <string name="dialpad_send_sms">Send SMS</string>
+    <string name="dialpad_paste">Paste</string>
+    <string name="dialpad_copy">Copy</string>
+    <string name="dialpad_voicemail_hint">Calling voicemail</string>
+    <string name="dialpad_no_voicemail">Voicemail number not configured</string>
+    <string name="dialpad_t9_matches">Matches</string>
+
+    <!-- Call Detail Sheet -->
+    <string name="detail_call">Voice call</string>
+    <string name="detail_message">Message</string>
+    <string name="detail_add_contact">Add contact</string>
+    <string name="detail_view_contact">View contact</string>
+    <string name="detail_copy_number">Copy number</string>
+    <string name="detail_block_number">Block number</string>
+    <string name="detail_unblock_number">Unblock number</string>
+    <string name="detail_delete_entry">Delete call log</string>
+    <string name="detail_delete_all_entries">Delete %1$d call records</string>
+    <string name="detail_recent_calls_title">Recent calls</string>
+    <string name="detail_all_calls_title">All call history (%1$d)</string>
+    <string name="detail_more_calls">More (%1$d total)</string>
+    <string name="detail_calls_count_badge">%1$d calls</string>
+    <string name="detail_call_not_connected">Not answered</string>
+    <string name="detail_duration_label">Duration</string>
+    <string name="detail_date_label">Time</string>
+    <string name="detail_sim_label">SIM</string>
+    <string name="detail_number_copied">Number copied</string>
+    <string name="detail_number_blocked">Number blocked</string>
+    <string name="detail_number_unblocked">Number unblocked</string>
+    <string name="detail_block_requires_default">Set Phone as default app to manage blocked numbers</string>
+    <string name="detail_entry_deleted">Call log entry deleted</string>
+    <string name="duration_seconds">%1$ds</string>
+    <string name="duration_minutes_seconds">%1$dm %2$ds</string>
+    <string name="duration_hours_minutes">%1$dh %2$dm</string>
+
+    <!-- SIM Picker -->
+    <string name="choose_sim_title">Choose SIM for call</string>
+    <string name="sim_slot_label">SIM %1$d</string>
+    <string name="sim_badge_short">SIM %1$d</string>
+
+    <!-- In-Call Screen -->
+    <string name="incall_state_ringing">Incoming call</string>
+    <string name="incall_state_dialing">Dialing…</string>
+    <string name="incall_state_connecting">Connecting…</string>
+    <string name="incall_state_holding">On hold</string>
+    <string name="incall_state_disconnecting">Ending call…</string>
+    <string name="incall_state_disconnected">Call ended</string>
+    <string name="incall_hd_badge">HD Voice</string>
+    <string name="incall_wifi_badge">Wi-Fi Call</string>
+    <string name="incall_live_synced">Live Update active</string>
+
+    <string name="incall_answer">Answer</string>
+    <string name="incall_decline">Decline</string>
+    <string name="incall_hang_up">End call</string>
+    <string name="incall_reply_sms">Message</string>
+    <string name="incall_mute">Mute</string>
+    <string name="incall_keypad">Keypad</string>
+    <string name="incall_speaker">Speaker</string>
+    <string name="incall_audio">Audio</string>
+    <string name="incall_add_call">Add call</string>
+    <string name="incall_hold">Hold</string>
+    <string name="incall_unhold">Resume</string>
+    <string name="incall_swap">Swap</string>
+    <string name="incall_merge">Merge</string>
+    <string name="incall_contacts">Contacts</string>
+    <string name="incall_hide_keypad">Hide</string>
+
+    <!-- Audio Routes -->
+    <string name="audio_route_title">Audio output</string>
+    <string name="audio_route_earpiece">Phone earpiece</string>
+    <string name="audio_route_speaker">Speaker</string>
+    <string name="audio_route_wired">Wired headset</string>
+    <string name="audio_route_bluetooth">Bluetooth</string>
+    <string name="audio_route_streaming">Audio device</string>
+
+    <!-- Quick Reject SMS Replies -->
+    <string name="quick_reply_title">Decline with message</string>
+    <string name="quick_reply_1">Can\'t talk now. What\'s up?</string>
+    <string name="quick_reply_2">I\'ll call you right back.</string>
+    <string name="quick_reply_3">In a meeting. I\'ll call later.</string>
+    <string name="quick_reply_4">On my way!</string>
+    <string name="quick_replies_reset">Reset</string>
+    <string name="quick_replies_add_hint">Add a quick decline message…</string>
+    <string name="quick_replies_add_action">Add</string>
+    <string name="quick_replies_remove">Remove</string>
+    <string name="quick_replies_count_limit">%1$d / %2$d</string>
+    <string name="quick_reply_custom_hint">Write custom reply…</string>
+    <string name="quick_reply_send">Send</string>
+    <string name="quick_reply_sent_toast">Declined and sent message</string>
+    <string name="recordings_empty_subtitle">Tap Record during any active call to save audio here</string>
+    <string name="recordings_share">Share</string>
+    <string name="recordings_delete_confirm_title">Delete recording?</string>
+    <string name="recordings_delete_confirm_message">\"%1$s\" will be permanently removed.</string>
+    <string name="recordings_delete_action">Delete</string>
+    <string name="recordings_pause">Pause</string>
+    <string name="recordings_play">Play</string>
+    <string name="recordings_speed_label">%1$sx</string>
+
+    <!-- Post-Dial Wait Dialog -->
+    <string name="post_dial_title">Send digits?</string>
+    <string name="post_dial_message">Send the following tones: %1$s</string>
+    <string name="post_dial_send">Send</string>
+    <string name="post_dial_cancel">Cancel</string>
+
+    <!-- Notifications & Live Updates -->
+    <string name="notif_channel_incoming">Incoming calls</string>
+    <string name="notif_channel_incoming_desc">Full-screen alerts and controls for incoming calls</string>
+    <string name="notif_channel_ongoing">Ongoing calls</string>
+    <string name="notif_channel_ongoing_desc">Live call duration and quick controls</string>
+    <string name="notif_channel_missed">Missed calls</string>
+    <string name="notif_channel_missed_desc">Notifications for unanswered calls</string>
+    <string name="notif_channel_blocked">Blocked calls</string>
+    <string name="notif_channel_blocked_desc">Silent notices when a blacklisted number is automatically rejected</string>
+    <string name="notif_blocked_call_title">Blocked call</string>
+    <string name="notif_blocked_call_text">%1$s · Auto-rejected</string>
+    <string name="notif_action_unblock">Unblock</string>
+    <string name="notif_action_manage_blocked">Manage</string>
+    <string name="notif_short_incoming">Incoming</string>
+    <string name="notif_short_dialing">Dialing</string>
+    <string name="notif_short_holding">On hold</string>
+    <string name="notif_text_incoming">Incoming call</string>
+    <string name="notif_text_dialing">Dialing…</string>
+    <string name="notif_text_active">Ongoing call</string>
+    <string name="notif_text_holding">Call on hold</string>
+    <string name="notif_action_mute">Mute</string>
+    <string name="notif_action_unmute">Unmute</string>
+    <string name="notif_action_speaker">Speaker</string>
+    <string name="notif_action_earpiece">Earpiece</string>
+    <string name="notif_missed_title">Missed call</string>
+    <string name="notif_action_call_back">Call back</string>
+    <string name="notif_action_message">Message</string>
+    <string name="notif_action_dismiss">Dismiss</string>
+
+    <!-- Settings & Enhanced Controls -->
+    <string name="settings_title">Phone settings</string>
+    <string name="settings_open">Settings</string>
+    <string name="settings_default_app_label">Default Phone app</string>
+    <string name="settings_default_app_active">Active as default Phone app</string>
+    <string name="settings_default_app_inactive">Tap to set as default Phone app</string>
+    <string name="settings_calling_accounts">Calling accounts</string>
+    <string name="settings_calling_accounts_desc">SIM calling, call forwarding, call waiting &amp; voicemail</string>
+    <string name="settings_blocked_numbers">Blocked numbers</string>
+    <string name="settings_blocked_numbers_desc">Manage numbers blocked from calling or texting you</string>
+    <string name="settings_blocked_numbers_count">%1$d blocked</string>
+    <string name="settings_blocked_empty">No blocked numbers</string>
+    <string name="settings_blocked_add_hint">Phone number</string>
+    <string name="settings_blocked_add_action">Block</string>
+    <string name="settings_blocked_manager_title">Blocked numbers</string>
+    <string name="settings_blocked_notify_title">Blocked call notifications</string>
+    <string name="settings_blocked_notify_desc">Show a silent notice after rejecting a blocked number</string>
+    <string name="settings_blocked_open_system">Open system settings</string>
+    <string name="blocked_pick_from_recents">Add from recents</string>
+    <string name="blocked_pick_recents_empty">No recent numbers available to block</string>
+    <string name="blocked_tab_numbers">Numbers (%1$d)</string>
+    <string name="blocked_tab_logs">Blocked log (%1$d)</string>
+    <string name="blocked_search_hint">Search blocked numbers</string>
+    <string name="blocked_remove_action">Remove</string>
+    <string name="blocked_logs_empty">No blocked calls yet</string>
+    <string name="blocked_recents_banner_hint">Auto-rejected blacklist calls</string>
+    <string name="blocked_manage_button">Manage</string>
+    <string name="blocked_manage_button_count">Manage (%1$d)</string>
+    <string name="settings_dialpad_tones">Dialpad touch tones</string>
+    <string name="settings_dialpad_tones_desc">Play DTMF tones when tapping keys</string>
+    <string name="settings_show_duration_on_recents">Show call duration in Recents</string>
+    <string name="settings_show_duration_on_recents_desc">Display call length on the Recents list</string>
+    <string name="settings_quick_responses">Quick decline messages</string>
+    <string name="settings_quick_responses_desc">Edit SMS replies sent when declining a call</string>
+    <string name="settings_quick_response_edit_title">Edit quick reply</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_clear_history">Clear call history</string>
+    <string name="settings_clear_history_desc">Delete all entries from your call log</string>
+    <string name="settings_clear_history_confirm_title">Clear all call history?</string>
+    <string name="settings_clear_history_confirm_message">This will permanently remove all calls from your recent call log.</string>
+    <string name="settings_clear_history_action">Clear all</string>
+    <string name="settings_history_cleared">Call history cleared</string>
+    <string name="call_failed_message">Unable to place call. Check SIM or permissions.</string>
+    <string name="call_permission_needed">Phone permission is required to place calls</string>
+    <string name="choose_number_title">Choose number</string>
+    <string name="dialpad_sim_longpress_hint">Long-press Call to choose SIM</string>
+    <string name="incall_state_select_account">Choose SIM</string>
+    <string name="incall_select_sim_remember">Always use this SIM</string>
+    <string name="incall_disconnect_busy">Line busy</string>
+    <string name="incall_disconnect_rejected">Call declined</string>
+    <string name="incall_disconnect_missed">No answer</string>
+    <string name="incall_disconnect_error">Call failed</string>
+    <string name="incall_disconnect_restricted">Restricted number</string>
+    <string name="notif_missed_multiple_title">%1$d missed calls</string>
+    <string name="notif_missed_multiple_text">Tap to view call history</string>
+    <string name="favorite_added">Added to favorites</string>
+    <string name="favorite_removed">Removed from favorites</string>
+    <string name="empty_recents_filtered_title">No matching calls</string>
+    <string name="empty_recents_filtered_subtitle">Try switching filter or clearing your search.</string>
+    <string name="conference_manage_button">Manage (%1$d)</string>
+    <string name="conference_manage_title">Conference participants (%1$d)</string>
+    <string name="conference_separate">Separate</string>
+    <string name="conference_disconnect_participant">Remove from call</string>
+    <string name="incall_disconnect_airplane_short">Airplane mode on</string>
+    <string name="incall_disconnect_no_network_short">Mobile network unavailable</string>
+    <string name="incall_disconnect_ims_short">IMS / VoLTE not registered</string>
+    <string name="incall_disconnect_no_sim_short">No SIM card</string>
+    <string name="incall_disconnect_emergency_only_short">Emergency calls only</string>
+    <string name="incall_disconnect_invalid_number_short">Invalid number</string>
+    <string name="incall_error_dialog_title">Unable to place call</string>
+    <string name="incall_error_airplane_mode">Turn off Airplane mode to make a call.</string>
+    <string name="incall_error_no_sim">No active SIM card detected. Insert a SIM card or check SIM settings.</string>
+    <string name="incall_error_emergency_only">Mobile network is unavailable. Only emergency calls (such as 112) can be placed right now.</string>
+    <string name="incall_error_ims_unavailable">VoLTE / IMS calling is not registered. Check mobile signal, enable VoLTE / 4G calling, or verify carrier IMS support.</string>
+    <string name="incall_error_ims_with_detail">VoLTE / IMS calling is unavailable (%1$s). Check mobile signal or VoLTE settings.</string>
+    <string name="incall_error_no_signal_or_ims">Mobile network is not available. There is no cellular signal or VoLTE / IMS voice service is not registered. Check signal strength and network settings.</string>
+    <string name="incall_error_invalid_number">This number is invalid or unreachable. Please check the number and try again.</string>
+    <string name="incall_error_restricted">This call is restricted or barred by the carrier or SIM settings.</string>
+    <string name="incall_error_generic_network_hint">The call could not be connected. Please check mobile signal, SIM status, or VoLTE / IMS registration in network settings.</string>
+    <string name="incall_error_open_network_settings">Network settings</string>
+    <string name="incall_record">Record</string>
+    <string name="incall_recording_active">Recording</string>
+    <string name="incall_recording_started">Call recording started</string>
+    <string name="incall_recording_saved">Call recording saved</string>
+    <string name="incall_recording_failed">Unable to start call recording</string>
+    <string name="incall_video_call">Video</string>
+    <string name="incall_incoming_video_badge">Incoming video call</string>
+    <string name="incall_answer_video">Video</string>
+    <string name="incall_answer_audio_only">Audio</string>
+    <string name="video_switch_camera">Switch camera</string>
+    <string name="video_camera_off">Camera off</string>
+    <string name="video_camera_on">Camera on</string>
+    <string name="video_switch_audio">Audio</string>
+    <string name="video_camera_permission_needed">Camera permission is required for video calls</string>
+    <string name="video_call_unavailable">Video calling is not supported on this call or carrier</string>
+    <string name="video_upgrade_requesting">Requesting video call…</string>
+    <string name="video_upgrade_declined">Video call request was declined or unavailable</string>
+    <string name="video_upgrade_request_title">Switch to video call?</string>
+    <string name="video_upgrade_request_message">The other party wants to switch this call to a video call.</string>
+    <string name="video_upgrade_accept">Accept</string>
+    <string name="video_upgrade_decline">Audio only</string>
+    <string name="settings_call_recordings">Call recordings</string>
+    <string name="settings_call_recordings_desc">%1$d saved recordings</string>
+    <string name="recordings_empty">No call recordings yet. Tap Record during an active call to save audio.</string>
+    <string name="recording_deleted">Recording deleted</string>
+    <string name="settings_video_crbt">Video ringback tone (CRBT)</string>
+    <string name="settings_video_crbt_desc">Show carrier video ringback while dialing; turn off to keep voice dialing screen</string>
+    <string name="crbt_playing_badge">Video ringback · Ringing</string>
+    <string name="crbt_suppressed_badge">Video ringback blocked</string>
+    <string name="crbt_close_action">Hide video</string>
+    <string name="crbt_close_dialog_title">Close video ringback?</string>
+    <string name="crbt_close_dialog_message">You can hide carrier video ringback for this call only, or disable it permanently (re-enable anytime in Phone settings).</string>
+    <string name="crbt_hide_this_time">Hide once</string>
+    <string name="crbt_disable_always">Always off</string>
+    <string name="crbt_hidden_notice">Video ringback hidden for this call</string>
+    <string name="crbt_disabled_forever_notice">Video ringback disabled (re-enable in Settings)</string>
+    <string name="crbt_incoming_badge">Video ringback · Incoming</string>
+    <string name="crbt_first_time_tip_banner">Carrier video ringback detected · Tap to turn off</string>
+    <string name="crbt_first_time_dialog_title">Turn off video ringback?</string>
+    <string name="crbt_first_time_dialog_message">Once turned off, carrier video ringback will no longer appear when dialing or receiving calls. You can re-enable it anytime in Phone settings.</string>
+    <string name="crbt_first_time_turn_off">Turn off</string>
+    <string name="crbt_first_time_keep">Keep on</string>
+</resources>
