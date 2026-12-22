@@ -1,0 +1,102 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app {
+    name: "AviumDialer",
+
+    platform_apis: true,
+    min_sdk_version: "31",
+    system_ext_specific: true,
+    privileged: true,
+    certificate: "platform",
+
+    overrides: ["Dialer"],
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    static_libs: [
+        "androidx.activity_activity",
+        "androidx.activity_activity-compose",
+        "androidx.activity_activity-ktx",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-geometry",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-text",
+        "androidx.compose.ui_ui-unit",
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-common",
+        "androidx.lifecycle_lifecycle-runtime",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel",
+        "kotlin-stdlib",
+        "kotlinx_coroutines_android",
+    ],
+
+    optimize: {
+        enabled: true,
+        proguard_flags_files: ["proguard-rules.pro"],
+    },
+
+    required: [
+        "AviumDialerFrameworksBaseOverlay",
+        "AviumDialerTelecommOverlay",
+        "AviumDialerTeleServiceOverlay",
+        "privapp-permissions-org.avium.dialer.xml",
+        "default-permissions-org.avium.dialer.xml",
+        "preinstalled-packages-org.avium.dialer.xml",
+        "initial-package-stopped-states-org.avium.dialer.xml",
+        "sysconfig-org.avium.dialer.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-org.avium.dialer.xml",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "etc/permissions/privapp-permissions-org.avium.dialer.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "default-permissions-org.avium.dialer.xml",
+    system_ext_specific: true,
+    sub_dir: "default-permissions",
+    src: "etc/default-permissions/default-permissions-org.avium.dialer.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "preinstalled-packages-org.avium.dialer.xml",
+    system_ext_specific: true,
+    sub_dir: "sysconfig",
+    src: "etc/sysconfig/preinstalled-packages-org.avium.dialer.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "initial-package-stopped-states-org.avium.dialer.xml",
+    system_ext_specific: true,
+    sub_dir: "sysconfig",
+    src: "etc/sysconfig/initial-package-stopped-states-org.avium.dialer.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "sysconfig-org.avium.dialer.xml",
+    system_ext_specific: true,
+    sub_dir: "sysconfig",
+    src: "etc/sysconfig/sysconfig-org.avium.dialer.xml",
+    filename_from_src: true,
+}
