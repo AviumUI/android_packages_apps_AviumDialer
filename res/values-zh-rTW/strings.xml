@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">電話</string>
+
+    <!-- Navigation & Tabs -->
+    <string name="tab_favorites">常用</string>
+    <string name="tab_recents">通話紀錄</string>
+    <string name="tab_contacts">聯絡人</string>
+    <string name="search_placeholder">搜尋聯絡人與號碼</string>
+    <string name="clear_search">清除搜尋</string>
+
+    <!-- Default Dialer & Permissions Banners -->
+    <string name="set_default_phone_title">設為預設電話應用程式</string>
+    <string name="set_default_phone_desc">啟用完整通話介面、號碼封鎖與狀態列即時動態膠囊。</string>
+    <string name="set_default_phone_action">設為預設</string>
+    <string name="permissions_required_title">需要授予權限</string>
+    <string name="permissions_required_desc">授予電話、通話紀錄與聯絡人權限以檢視紀錄並撥打電話。</string>
+    <string name="permissions_grant_action">立即授予</string>
+    <string name="return_to_call">返回通話</string>
+    <string name="active_call_banner_subtitle">點選返回目前通話</string>
+
+    <!-- Recents Filter Chips -->
+    <string name="filter_all">全部</string>
+    <string name="filter_missed">未接</string>
+    <string name="filter_outgoing">撥出</string>
+    <string name="filter_incoming">來電</string>
+    <string name="filter_blocked">已封鎖</string>
+
+    <!-- Date Section Headers -->
+    <string name="section_today">今天</string>
+    <string name="section_yesterday">昨天</string>
+    <string name="section_earlier">更早</string>
+
+    <!-- Call Types & Status -->
+    <string name="call_type_incoming">來電</string>
+    <string name="call_type_outgoing">撥出</string>
+    <string name="call_type_missed">未接來電</string>
+    <string name="call_type_rejected">已拒接</string>
+    <string name="call_type_blocked">已封鎖</string>
+    <string name="call_type_voicemail">語音信箱</string>
+    <string name="unknown_caller">未知號碼</string>
+    <string name="private_number">私人號碼</string>
+    <string name="conference_call">多方通話</string>
+
+    <!-- Empty States -->
+    <string name="empty_recents_title">沒有通話紀錄</string>
+    <string name="empty_recents_subtitle">你的來電、撥出與未接紀錄會顯示在這裡。</string>
+    <string name="empty_favorites_title">沒有常用聯絡人</string>
+    <string name="empty_favorites_subtitle">將聯絡人加星號即可快速撥號。</string>
+    <string name="empty_contacts_title">找不到聯絡人</string>
+    <string name="empty_contacts_subtitle">請嘗試其他姓名或號碼，或新增聯絡人。</string>
+
+    <!-- Dialpad -->
+    <string name="open_dialpad">開啟撥號鍵盤</string>
+    <string name="dialpad_call">撥打</string>
+    <string name="dialpad_backspace">刪除</string>
+    <string name="dialpad_add_contact">新增至聯絡人</string>
+    <string name="dialpad_send_sms">傳送簡訊</string>
+    <string name="dialpad_paste">貼上</string>
+    <string name="dialpad_copy">複製</string>
+    <string name="dialpad_voicemail_hint">正在撥打語音信箱</string>
+    <string name="dialpad_no_voicemail">尚未設定語音信箱號碼</string>
+    <string name="dialpad_t9_matches">相符結果</string>
+
+    <!-- Call Detail Sheet -->
+    <string name="detail_call">語音通話</string>
+    <string name="detail_message">傳送簡訊</string>
+    <string name="detail_add_contact">新增聯絡人</string>
+    <string name="detail_view_contact">檢視聯絡人</string>
+    <string name="detail_copy_number">複製號碼</string>
+    <string name="detail_block_number">封鎖號碼</string>
+    <string name="detail_unblock_number">解除封鎖</string>
+    <string name="detail_delete_entry">刪除此紀錄</string>
+    <string name="detail_delete_all_entries">刪除全部 %1$d 筆紀錄</string>
+    <string name="detail_recent_calls_title">最近通話紀錄</string>
+    <string name="detail_all_calls_title">全部通話紀錄 (%1$d)</string>
+    <string name="detail_more_calls">更多 · 共 %1$d 筆</string>
+    <string name="detail_calls_count_badge">共 %1$d 筆</string>
+    <string name="detail_call_not_connected">未接通</string>
+    <string name="detail_duration_label">通話時間</string>
+    <string name="detail_date_label">時間</string>
+    <string name="detail_sim_label">SIM 卡</string>
+    <string name="detail_number_copied">已複製號碼</string>
+    <string name="detail_number_blocked">已封鎖此號碼</string>
+    <string name="detail_number_unblocked">已解除封鎖此號碼</string>
+    <string name="detail_block_requires_default">請先設為預設電話應用程式以管理封鎖清單</string>
+    <string name="detail_entry_deleted">已刪除通話紀錄</string>
+    <string name="duration_seconds">%1$d 秒</string>
+    <string name="duration_minutes_seconds">%1$d 分 %2$d 秒</string>
+    <string name="duration_hours_minutes">%1$d 小時 %2$d 分</string>
+
+    <!-- SIM Picker -->
+    <string name="choose_sim_title">選擇撥號 SIM 卡</string>
+    <string name="sim_slot_label">SIM %1$d</string>
+    <string name="sim_badge_short">卡%1$d</string>
+
+    <!-- In-Call Screen -->
+    <string name="incall_state_ringing">來電中</string>
+    <string name="incall_state_dialing">撥號中…</string>
+    <string name="incall_state_connecting">連線中…</string>
+    <string name="incall_state_holding">保留中</string>
+    <string name="incall_state_disconnecting">正在掛斷…</string>
+    <string name="incall_state_disconnected">通話已結束</string>
+    <string name="incall_hd_badge">高音質通話</string>
+    <string name="incall_wifi_badge">Wi-Fi 通話</string>
+    <string name="incall_live_synced">即時動態已同步</string>
+
+    <string name="incall_answer">接聽</string>
+    <string name="incall_decline">拒接</string>
+    <string name="incall_hang_up">掛斷</string>
+    <string name="incall_reply_sms">簡訊回覆</string>
+    <string name="incall_mute">靜音</string>
+    <string name="incall_keypad">鍵盤</string>
+    <string name="incall_speaker">擴音</string>
+    <string name="incall_audio">音訊</string>
+    <string name="incall_add_call">新增通話</string>
+    <string name="incall_hold">保留</string>
+    <string name="incall_unhold">恢復</string>
+    <string name="incall_swap">切換</string>
+    <string name="incall_merge">合併</string>
+    <string name="incall_contacts">聯絡人</string>
+    <string name="incall_hide_keypad">收合</string>
+
+    <!-- Audio Routes -->
+    <string name="audio_route_title">音訊輸出</string>
+    <string name="audio_route_earpiece">聽筒</string>
+    <string name="audio_route_speaker">擴音喇叭</string>
+    <string name="audio_route_wired">有線耳機</string>
+    <string name="audio_route_bluetooth">藍牙裝置</string>
+    <string name="audio_route_streaming">外部音訊裝置</string>
+
+    <!-- Quick Reject SMS Replies -->
+    <string name="quick_reply_title">拒接並傳送簡訊</string>
+    <string name="quick_reply_1">現在不方便接電話，有什麼事嗎？</string>
+    <string name="quick_reply_2">我稍後回電給你。</string>
+    <string name="quick_reply_3">正在開會，晚點再聯絡。</string>
+    <string name="quick_reply_4">我已經在路上了！</string>
+    <string name="quick_replies_reset">重設</string>
+    <string name="quick_replies_add_hint">輸入新的快捷回覆內容…</string>
+    <string name="quick_replies_add_action">新增</string>
+    <string name="quick_replies_remove">移除</string>
+    <string name="quick_replies_count_limit">%1$d / %2$d</string>
+    <string name="quick_reply_custom_hint">自訂簡訊回覆…</string>
+    <string name="quick_reply_send">傳送</string>
+    <string name="quick_reply_sent_toast">已拒接並傳送簡訊</string>
+    <string name="recordings_empty_subtitle">通話中點選錄音按鈕，通話錄音將儲存在這裡</string>
+    <string name="recordings_share">分享</string>
+    <string name="recordings_delete_confirm_title">刪除此通話錄音？</string>
+    <string name="recordings_delete_confirm_message">「%1$s」將永久刪除，無法復原。</string>
+    <string name="recordings_delete_action">刪除</string>
+    <string name="recordings_pause">暫停</string>
+    <string name="recordings_play">播放</string>
+    <string name="recordings_speed_label">%1$sx</string>
+
+    <!-- Post-Dial Wait Dialog -->
+    <string name="post_dial_title">傳送分機號碼？</string>
+    <string name="post_dial_message">是否傳送以下按鍵音：%1$s</string>
+    <string name="post_dial_send">傳送</string>
+    <string name="post_dial_cancel">取消</string>
+
+    <!-- Notifications & Live Updates -->
+    <string name="notif_channel_incoming">來電通知</string>
+    <string name="notif_channel_incoming_desc">來電全螢幕提醒與接聽控制</string>
+    <string name="notif_channel_ongoing">通話中</string>
+    <string name="notif_channel_ongoing_desc">即時通話時間膠囊與快捷控制</string>
+    <string name="notif_channel_missed">未接來電</string>
+    <string name="notif_channel_missed_desc">未接聽來電提醒</string>
+    <string name="notif_channel_blocked">封鎖來電提醒</string>
+    <string name="notif_channel_blocked_desc">自動拒接封鎖名單來電後的靜音通知</string>
+    <string name="notif_blocked_call_title">已封鎖黑名單來電</string>
+    <string name="notif_blocked_call_text">%1$s · 已自動拒接</string>
+    <string name="notif_action_unblock">解除封鎖</string>
+    <string name="notif_action_manage_blocked">管理封鎖名單</string>
+    <string name="notif_short_incoming">來電</string>
+    <string name="notif_short_dialing">撥號中</string>
+    <string name="notif_short_holding">保留中</string>
+    <string name="notif_text_incoming">來電中</string>
+    <string name="notif_text_dialing">撥號中…</string>
+    <string name="notif_text_active">通話中</string>
+    <string name="notif_text_holding">通話保留中</string>
+    <string name="notif_action_mute">靜音</string>
+    <string name="notif_action_unmute">取消靜音</string>
+    <string name="notif_action_speaker">擴音</string>
+    <string name="notif_action_earpiece">聽筒</string>
+    <string name="notif_missed_title">未接來電</string>
+    <string name="notif_action_call_back">回撥</string>
+    <string name="notif_action_message">簡訊</string>
+    <string name="notif_action_dismiss">忽略</string>
+
+    <!-- Settings & Enhanced Controls -->
+    <string name="settings_title">電話設定</string>
+    <string name="settings_open">設定</string>
+    <string name="settings_default_app_label">預設電話應用程式</string>
+    <string name="settings_default_app_active">已設為預設電話應用程式</string>
+    <string name="settings_default_app_inactive">點選設為預設電話應用程式</string>
+    <string name="settings_calling_accounts">通話帳戶</string>
+    <string name="settings_calling_accounts_desc">SIM 卡設定、來電轉接、插撥與語音信箱</string>
+    <string name="settings_blocked_numbers">封鎖名單</string>
+    <string name="settings_blocked_numbers_desc">管理已封鎖的來電與簡訊號碼</string>
+    <string name="settings_blocked_numbers_count">已封鎖 %1$d 個號碼</string>
+    <string name="settings_blocked_empty">目前沒有封鎖的號碼</string>
+    <string name="settings_blocked_add_hint">輸入要封鎖的號碼</string>
+    <string name="settings_blocked_add_action">封鎖</string>
+    <string name="settings_blocked_manager_title">封鎖名單管理</string>
+    <string name="settings_blocked_notify_title">封鎖來電通知</string>
+    <string name="settings_blocked_notify_desc">自動拒接封鎖號碼後於通知列靜音提醒</string>
+    <string name="settings_blocked_open_system">前往系統封鎖名單</string>
+    <string name="blocked_pick_from_recents">從最近通話新增</string>
+    <string name="blocked_pick_recents_empty">目前沒有可新增的最近通話號碼</string>
+    <string name="blocked_tab_numbers">封鎖號碼 (%1$d)</string>
+    <string name="blocked_tab_logs">封鎖紀錄 (%1$d)</string>
+    <string name="blocked_search_hint">搜尋封鎖號碼或聯絡人</string>
+    <string name="blocked_remove_action">移除</string>
+    <string name="blocked_logs_empty">目前沒有封鎖紀錄</string>
+    <string name="blocked_recents_banner_hint">黑名單來電已自動拒接</string>
+    <string name="blocked_manage_button">管理名單</string>
+    <string name="blocked_manage_button_count">管理名單 (%1$d)</string>
+    <string name="settings_dialpad_tones">撥號鍵盤按鍵音</string>
+    <string name="settings_dialpad_tones_desc">按下撥號鍵時播放提示音</string>
+    <string name="settings_show_duration_on_recents">首頁顯示通話時間</string>
+    <string name="settings_show_duration_on_recents_desc">在最近通話清單中顯示每次通話的時間長度</string>
+    <string name="settings_quick_responses">快速拒接簡訊</string>
+    <string name="settings_quick_responses_desc">編輯拒接來電時傳送的快捷回覆內容</string>
+    <string name="settings_quick_response_edit_title">編輯快捷回覆</string>
+    <string name="settings_save">儲存</string>
+    <string name="settings_clear_history">清除通話紀錄</string>
+    <string name="settings_clear_history_desc">刪除所有歷史通話紀錄</string>
+    <string name="settings_clear_history_confirm_title">清除所有通話紀錄？</string>
+    <string name="settings_clear_history_confirm_message">這將永久刪除所有通話紀錄，且無法復原。</string>
+    <string name="settings_clear_history_action">全部清除</string>
+    <string name="settings_history_cleared">已清除通話紀錄</string>
+    <string name="call_failed_message">無法撥打電話，請檢查 SIM 卡或權限設定</string>
+    <string name="call_permission_needed">需要授予電話權限才能撥打電話</string>
+    <string name="choose_number_title">選擇號碼</string>
+    <string name="dialpad_sim_longpress_hint">長按撥打鍵可選擇 SIM 卡</string>
+    <string name="incall_state_select_account">請選擇 SIM 卡</string>
+    <string name="incall_select_sim_remember">設為預設通話 SIM 卡</string>
+    <string name="incall_disconnect_busy">對方忙線</string>
+    <string name="incall_disconnect_rejected">通話遭拒接</string>
+    <string name="incall_disconnect_missed">無人接聽</string>
+    <string name="incall_disconnect_error">撥號失敗</string>
+    <string name="incall_disconnect_restricted">號碼受限</string>
+    <string name="notif_missed_multiple_title">%1$d 通未接來電</string>
+    <string name="notif_missed_multiple_text">點選檢視通話紀錄</string>
+    <string name="favorite_added">已加入常用聯絡人</string>
+    <string name="favorite_removed">已移除常用聯絡人</string>
+    <string name="empty_recents_filtered_title">沒有相符的通話紀錄</string>
+    <string name="empty_recents_filtered_subtitle">請切換篩選條件或清除搜尋字詞。</string>
+    <string name="conference_manage_button">管理會議 (%1$d)</string>
+    <string name="conference_manage_title">會議參與者 (%1$d)</string>
+    <string name="conference_separate">單獨通話</string>
+    <string name="conference_disconnect_participant">移出通話</string>
+    <string name="recordings_empty">目前沒有通話錄音</string>
+    <string name="incall_recording_mic_fallback">目前裝置僅支援錄製麥克風聲音</string>
+    <string name="incall_recording_permission_needed">通話錄音需要麥克風權限</string>
+    <string name="permission_camera_permanently_denied">相機權限已遭永久拒絕，請在應用程式設定中手動開啟</string>
+    <string name="permission_mic_permanently_denied">麥克風權限已遭永久拒絕，請在應用程式設定中手動開啟</string>
+    <string name="permissions_open_settings_hint">所需權限已遭永久拒絕，請在應用程式設定中開啟</string>
+    <string name="settings_auto_record">自動通話錄音</string>
+    <string name="settings_auto_record_desc">通話接通後自動開始錄音並儲存</string>
+    <string name="detail_delete_single_confirm_title">刪除此通話紀錄？</string>
+    <string name="detail_delete_single_confirm_message">將從通話紀錄中移除「%1$s · %2$s」。</string>
+    <string name="detail_delete_single_action">刪除</string>
+</resources>
