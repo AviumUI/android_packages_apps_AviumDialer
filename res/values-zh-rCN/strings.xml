@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">电话</string>
+
+    <!-- Navigation & Tabs -->
+    <string name="tab_favorites">收藏</string>
+    <string name="tab_recents">通话记录</string>
+    <string name="tab_contacts">联系人</string>
+    <string name="search_placeholder">搜索联系人和号码</string>
+    <string name="clear_search">清除搜索</string>
+
+    <!-- Default Dialer & Permissions Banners -->
+    <string name="set_default_phone_title">设为默认电话应用</string>
+    <string name="set_default_phone_desc">启用完整通话界面、号码拦截与状态栏实况胶囊联动。</string>
+    <string name="set_default_phone_action">设为默认</string>
+    <string name="permissions_required_title">需要授予权限</string>
+    <string name="permissions_required_desc">授予电话、通话记录与联系人权限以查看历史并拨打电话。</string>
+    <string name="permissions_grant_action">立即授予</string>
+    <string name="return_to_call">返回通话</string>
+    <string name="active_call_banner_subtitle">点按返回当前通话</string>
+
+    <!-- Recents Filter Chips -->
+    <string name="filter_all">全部</string>
+    <string name="filter_missed">未接</string>
+    <string name="filter_outgoing">呼出</string>
+    <string name="filter_incoming">呼入</string>
+
+    <!-- Date Section Headers -->
+    <string name="section_today">今天</string>
+    <string name="section_yesterday">昨天</string>
+    <string name="section_earlier">更早</string>
+
+    <!-- Call Types & Status -->
+    <string name="call_type_incoming">呼入</string>
+    <string name="call_type_outgoing">呼出</string>
+    <string name="call_type_missed">未接来电</string>
+    <string name="call_type_rejected">已拒接</string>
+    <string name="call_type_blocked">已拦截</string>
+    <string name="call_type_voicemail">语音信箱</string>
+    <string name="unknown_caller">未知号码</string>
+    <string name="private_number">私人号码</string>
+    <string name="conference_call">多方通话</string>
+
+    <!-- Empty States -->
+    <string name="empty_recents_title">暂无通话记录</string>
+    <string name="empty_recents_subtitle">你的呼入、呼出与未接记录将显示在这里。</string>
+    <string name="empty_favorites_title">暂无收藏联系人</string>
+    <string name="empty_favorites_subtitle">将常用联系人标星后即可一键拨打。</string>
+    <string name="empty_contacts_title">未找到联系人</string>
+    <string name="empty_contacts_subtitle">请尝试其他姓名或号码，或新建联系人。</string>
+
+    <!-- Dialpad -->
+    <string name="open_dialpad">打开拨号盘</string>
+    <string name="dialpad_call">拨打</string>
+    <string name="dialpad_backspace">删除</string>
+    <string name="dialpad_add_contact">添加到联系人</string>
+    <string name="dialpad_send_sms">发短信</string>
+    <string name="dialpad_paste">粘贴</string>
+    <string name="dialpad_copy">复制</string>
+    <string name="dialpad_voicemail_hint">正在呼叫语音信箱</string>
+    <string name="dialpad_no_voicemail">未配置语音信箱号码</string>
+    <string name="dialpad_t9_matches">匹配结果</string>
+
+    <!-- Call Detail Sheet -->
+    <string name="detail_call">拨打</string>
+    <string name="detail_message">发短信</string>
+    <string name="detail_add_contact">添加联系人</string>
+    <string name="detail_view_contact">查看联系人</string>
+    <string name="detail_copy_number">复制号码</string>
+    <string name="detail_block_number">拉黑号码</string>
+    <string name="detail_unblock_number">取消拉黑</string>
+    <string name="detail_delete_entry">删除此记录</string>
+    <string name="detail_duration_label">通话时长</string>
+    <string name="detail_date_label">通话时间</string>
+    <string name="detail_sim_label">SIM 卡</string>
+    <string name="detail_number_copied">号码已复制</string>
+    <string name="detail_number_blocked">已将该号码加入黑名单</string>
+    <string name="detail_number_unblocked">已取消拉黑该号码</string>
+    <string name="detail_block_requires_default">请先将电话设为默认应用以管理黑名单</string>
+    <string name="detail_entry_deleted">已删除通话记录</string>
+    <string name="duration_seconds">%1$d 秒</string>
+    <string name="duration_minutes_seconds">%1$d 分 %2$d 秒</string>
+    <string name="duration_hours_minutes">%1$d 小时 %2$d 分</string>
+
+    <!-- SIM Picker -->
+    <string name="choose_sim_title">选择拨号 SIM 卡</string>
+    <string name="sim_slot_label">SIM %1$d</string>
+
+    <!-- In-Call Screen -->
+    <string name="incall_state_ringing">来电中</string>
+    <string name="incall_state_dialing">正在呼叫…</string>
+    <string name="incall_state_connecting">正在连接…</string>
+    <string name="incall_state_holding">通话已保持</string>
+    <string name="incall_state_disconnecting">正在挂断…</string>
+    <string name="incall_state_disconnected">通话已结束</string>
+    <string name="incall_hd_badge">高清通话</string>
+    <string name="incall_wifi_badge">Wi-Fi 通话</string>
+    <string name="incall_live_synced">实况通知已同步</string>
+
+    <string name="incall_answer">接听</string>
+    <string name="incall_decline">拒接</string>
+    <string name="incall_hang_up">挂断</string>
+    <string name="incall_reply_sms">短信回复</string>
+    <string name="incall_mute">静音</string>
+    <string name="incall_keypad">拨号盘</string>
+    <string name="incall_speaker">免提</string>
+    <string name="incall_audio">音频</string>
+    <string name="incall_add_call">添加</string>
+    <string name="incall_hold">保持</string>
+    <string name="incall_unhold">恢复</string>
+    <string name="incall_swap">切换</string>
+    <string name="incall_merge">合并</string>
+    <string name="incall_contacts">联系人</string>
+    <string name="incall_hide_keypad">收起</string>
+
+    <!-- Audio Routes -->
+    <string name="audio_route_title">音频输出</string>
+    <string name="audio_route_earpiece">听筒</string>
+    <string name="audio_route_speaker">免提扬声器</string>
+    <string name="audio_route_wired">有线耳机</string>
+    <string name="audio_route_bluetooth">蓝牙设备</string>
+    <string name="audio_route_streaming">外部音频设备</string>
+
+    <!-- Quick Reject SMS Replies -->
+    <string name="quick_reply_title">拒接并回复短信</string>
+    <string name="quick_reply_1">现在不方便接电话，请问有什么事？</string>
+    <string name="quick_reply_2">我稍后给你回电话。</string>
+    <string name="quick_reply_3">正在开会，晚点联系你。</string>
+    <string name="quick_reply_4">我已经在路上了！</string>
+
+    <!-- Post-Dial Wait Dialog -->
+    <string name="post_dial_title">发送分机号？</string>
+    <string name="post_dial_message">是否发送以下按键音：%1$s</string>
+    <string name="post_dial_send">发送</string>
+    <string name="post_dial_cancel">取消</string>
+
+    <!-- Notifications & Live Updates -->
+    <string name="notif_channel_incoming">来电通知</string>
+    <string name="notif_channel_incoming_desc">来电全屏提醒与接听控制</string>
+    <string name="notif_channel_ongoing">正在通话</string>
+    <string name="notif_channel_ongoing_desc">通话时长实况胶囊与快捷控制</string>
+    <string name="notif_channel_missed">未接来电</string>
+    <string name="notif_channel_missed_desc">未接听来电提醒</string>
+    <string name="notif_short_incoming">来电</string>
+    <string name="notif_short_dialing">正在呼叫</string>
+    <string name="notif_short_holding">已保持</string>
+    <string name="notif_text_incoming">来电中</string>
+    <string name="notif_text_dialing">正在呼叫…</string>
+    <string name="notif_text_active">正在通话</string>
+    <string name="notif_text_holding">通话已保持</string>
+    <string name="notif_action_mute">静音</string>
+    <string name="notif_action_unmute">取消静音</string>
+    <string name="notif_action_speaker">免提</string>
+    <string name="notif_action_earpiece">听筒</string>
+    <string name="notif_missed_title">未接来电</string>
+    <string name="notif_action_call_back">回拨</string>
+    <string name="notif_action_message">短信</string>
+    <string name="notif_action_dismiss">忽略</string>
+</resources>
