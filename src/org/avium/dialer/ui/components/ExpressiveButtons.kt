@@ -86,8 +86,8 @@ import androidx.compose.ui.unit.sp
 fun md3eSegmentedShape(
     index: Int,
     count: Int,
-    outerRadius: Dp = 24.dp,
-    innerRadius: Dp = 6.dp,
+    outerRadius: Dp = 20.dp,
+    innerRadius: Dp = 4.dp,
 ): RoundedCornerShape {
     if (count <= 1) return RoundedCornerShape(outerRadius)
     return when (index) {
@@ -118,9 +118,9 @@ fun ExpressiveSegmentedItemSurface(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    outerRadius: Dp = 24.dp,
-    innerRadius: Dp = 6.dp,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    outerRadius: Dp = 20.dp,
+    innerRadius: Dp = 4.dp,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceBright,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
     hapticEnabled: Boolean = true,
     content: @Composable () -> Unit,

@@ -57,6 +57,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -90,6 +91,7 @@ import org.avium.dialer.ui.components.ContactAvatar
 import org.avium.dialer.ui.components.ExpressivePressSurface
 import org.avium.dialer.ui.components.ExpressiveSegmentedItemSurface
 import org.avium.dialer.ui.components.SimSlotIcon
+import org.avium.dialer.ui.theme.simSlotAccent
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -136,7 +138,7 @@ fun CallDetailSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Box(
             modifier = Modifier
@@ -304,7 +306,7 @@ fun CallDetailSheet(
                             label = stringResource(
                                 if (entry.lookupUri != null) R.string.detail_view_contact else R.string.detail_add_contact,
                             ),
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                             contentColor = MaterialTheme.colorScheme.onSurface,
                             enabled = entry.hasCallableNumber || entry.lookupUri != null,
                             circleSize = circleSize,
@@ -317,7 +319,7 @@ fun CallDetailSheet(
                         DetailQuickAction(
                             icon = Icons.Rounded.ContentCopy,
                             label = stringResource(R.string.detail_copy_number),
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                             contentColor = MaterialTheme.colorScheme.onSurface,
                             enabled = entry.hasCallableNumber,
                             circleSize = circleSize,
@@ -339,7 +341,7 @@ fun CallDetailSheet(
                 ) {
                     Text(
                         text = stringResource(R.string.detail_recent_calls_title),
-                        style = MaterialTheme.typography.titleMediumEmphasized,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                         color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -469,26 +471,28 @@ fun CallDetailSheet(
         val dateText = CallFormatting.formatFullDateTime(context, toDelete.dateMillis)
         AlertDialog(
             onDismissRequest = { pendingDeleteRecord = null },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.detail_delete_single_confirm_title)) },
             text = {
                 Text(stringResource(R.string.detail_delete_single_confirm_message, typeText, dateText))
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         pendingDeleteRecord = null
                         onDeleteSingleRecord(toDelete.id)
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.detail_delete_single_action),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(stringResource(R.string.detail_delete_single_action))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDeleteRecord = null }) {
+                OutlinedButton(onClick = { pendingDeleteRecord = null }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },
@@ -567,7 +571,7 @@ private fun NumberTagSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             modifier = Modifier
@@ -609,7 +613,7 @@ private fun NumberTagSheet(
                             val bg = when {
                                 selected && isRiskChip -> MaterialTheme.colorScheme.errorContainer
                                 selected -> MaterialTheme.colorScheme.secondaryContainer
-                                else -> MaterialTheme.colorScheme.surfaceContainerHigh
+                                else -> MaterialTheme.colorScheme.surfaceBright
                             }
                             val fg = when {
                                 selected && isRiskChip -> MaterialTheme.colorScheme.onErrorContainer
@@ -667,7 +671,7 @@ private fun NumberTagSheet(
                 Surface(
                     onClick = { alsoBlock = !alsoBlock },
                     shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = MaterialTheme.colorScheme.surfaceBright,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
@@ -703,7 +707,7 @@ private fun NumberTagSheet(
                     }
                     Spacer(modifier = Modifier.weight(1f))
                 }
-                TextButton(onClick = onDismiss) {
+                OutlinedButton(onClick = onDismiss) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
                 Button(
@@ -735,7 +739,7 @@ private fun AllCallHistorySheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Box(
             modifier = Modifier
@@ -820,26 +824,28 @@ private fun AllCallHistorySheet(
         val dateText = CallFormatting.formatFullDateTime(context, toDelete.dateMillis)
         AlertDialog(
             onDismissRequest = { pendingDeleteRecord = null },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.detail_delete_single_confirm_title)) },
             text = {
                 Text(stringResource(R.string.detail_delete_single_confirm_message, typeText, dateText))
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         pendingDeleteRecord = null
                         onDeleteSingleRecord(toDelete.id)
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.detail_delete_single_action),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(stringResource(R.string.detail_delete_single_action))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDeleteRecord = null }) {
+                OutlinedButton(onClick = { pendingDeleteRecord = null }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },
@@ -882,7 +888,7 @@ private fun CallHistoryRecordRow(
 
     Surface(
         shape = ListItemDefaults.segmentedShapes(index = index, count = groupSize).shape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = MaterialTheme.colorScheme.surfaceBright,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -958,11 +964,7 @@ private fun CallHistoryRecordRow(
                 )
                 if (record.simSlotIndex != null || !record.simLabel.isNullOrBlank()) {
                     val simColor = record.simAccentColor?.let { Color(it) }
-                        ?: when (record.simSlotIndex) {
-                            1 -> Color(0xFF1A73E8)
-                            2 -> Color(0xFF00897B)
-                            else -> MaterialTheme.colorScheme.primary
-                        }
+                        ?: MaterialTheme.colorScheme.simSlotAccent(record.simSlotIndex)
                     Spacer(modifier = Modifier.height(3.dp))
                     Surface(
                         shape = RoundedCornerShape(8.dp),
@@ -1075,7 +1077,7 @@ private fun SheetActionListRow(
         index = index,
         count = groupSize,
         onClick = onClick,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
     ) {
         Row(
             modifier = Modifier

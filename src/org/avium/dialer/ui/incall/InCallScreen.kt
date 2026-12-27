@@ -91,16 +91,18 @@ import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.SwapCalls
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -146,8 +148,9 @@ import org.avium.dialer.ui.components.CallFormatting
 import org.avium.dialer.ui.components.ContactAvatar
 import org.avium.dialer.ui.components.ExpressiveSegmentedItemSurface
 import org.avium.dialer.ui.components.MorphingDialpadKey
+import org.avium.dialer.ui.components.md3eSegmentedShape
 import org.avium.dialer.ui.components.SimSlotIcon
-import org.avium.dialer.ui.theme.AviumDialerColors
+import org.avium.dialer.ui.theme.simSlotAccent
 
 private val IN_CALL_DTMF_ROWS = listOf(
     listOf("1" to "", "2" to "ABC", "3" to "DEF"),
@@ -211,13 +214,13 @@ fun InCallScreen(
         }
     }
 
-    val primaryGlow = MaterialTheme.colorScheme.primary
-    val bgBrush = remember(primaryGlow) {
+    val cs = MaterialTheme.colorScheme
+    val bgBrush = remember(cs.surfaceContainer, cs.surfaceContainerLow, cs.surfaceContainerLowest) {
         Brush.verticalGradient(
             colors = listOf(
-                AviumDialerColors.InCallBgTop,
-                Color(0xFF11161F),
-                AviumDialerColors.InCallBgBottom,
+                cs.surfaceContainer,
+                cs.surfaceContainerLow,
+                cs.surfaceContainerLowest,
             ),
         )
     }
@@ -374,10 +377,10 @@ fun InCallScreen(
                 val recElapsed = (nowMillis - state.recordingStartMillis).coerceAtLeast(0L)
                 Surface(
                     shape = RoundedCornerShape(99.dp),
-                    color = AviumDialerColors.CallRed.copy(alpha = 0.22f),
+                    color = cs.errorContainer.copy(alpha = 0.85f),
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        AviumDialerColors.CallRed.copy(alpha = 0.6f),
+                        cs.error.copy(alpha = 0.65f),
                     ),
                     modifier = Modifier.padding(bottom = 14.dp),
                 ) {
@@ -389,13 +392,13 @@ fun InCallScreen(
                         Icon(
                             imageVector = Icons.Rounded.FiberManualRecord,
                             contentDescription = null,
-                            tint = AviumDialerColors.CallRed,
+                            tint = cs.error,
                             modifier = Modifier.size(12.dp),
                         )
                         Text(
                             text = "${stringResource(R.string.incall_recording_active)} ${CallFormatting.formatChronometer(recElapsed)}",
                             style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
-                            color = Color.White,
+                            color = cs.onErrorContainer,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -492,8 +495,8 @@ fun InCallScreen(
                             CallManager.disconnect(call.id)
                         },
                         shape = RoundedCornerShape(34.dp),
-                        color = AviumDialerColors.CallRed,
-                        contentColor = Color.White,
+                        color = cs.error,
+                        contentColor = cs.onError,
                         shadowElevation = 8.dp,
                         modifier = Modifier
                             .width(if (isNarrowWidth) 116.dp else 132.dp)
@@ -558,7 +561,7 @@ fun InCallScreen(
                 onDismissRequest = { showConferenceSheet = false },
                 sheetState = confSheetState,
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ) {
                 Column(
                     modifier = Modifier
@@ -598,7 +601,7 @@ fun InCallScreen(
             onDismissRequest = { showAudioSheet = false },
             sheetState = audioSheetState,
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
         ) {
             Box(
                 modifier = Modifier
@@ -716,7 +719,7 @@ fun InCallScreen(
             onDismissRequest = { showQuickReplySheet = false },
             sheetState = quickReplySheetState,
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
         ) {
             Box(
                 modifier = Modifier
@@ -773,7 +776,7 @@ fun InCallScreen(
                                 index = idx,
                                 count = replies.size,
                                 onClick = { sendRejectReply(reply) },
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                containerColor = MaterialTheme.colorScheme.surfaceBright,
                             ) {
                                 Row(
                                     modifier = Modifier
@@ -871,18 +874,19 @@ fun InCallScreen(
     if (postDial != null) {
         AlertDialog(
             onDismissRequest = { CallManager.respondPostDial(false) },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.post_dial_title)) },
             text = {
                 Text(stringResource(R.string.post_dial_message, postDial.remainingDigits))
             },
             confirmButton = {
-                TextButton(onClick = { CallManager.respondPostDial(true) }) {
+                Button(onClick = { CallManager.respondPostDial(true) }) {
                     Text(stringResource(R.string.post_dial_send))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { CallManager.respondPostDial(false) }) {
+                OutlinedButton(onClick = { CallManager.respondPostDial(false) }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },
@@ -894,6 +898,7 @@ fun InCallScreen(
     if (videoUpgrade != null) {
         AlertDialog(
             onDismissRequest = { CallManager.respondVideoUpgrade(videoUpgrade.callId, false) },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             icon = {
                 Icon(
@@ -916,12 +921,12 @@ fun InCallScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { onAcceptVideoUpgrade(videoUpgrade.callId) }) {
+                Button(onClick = { onAcceptVideoUpgrade(videoUpgrade.callId) }) {
                     Text(stringResource(R.string.video_upgrade_accept))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { CallManager.respondVideoUpgrade(videoUpgrade.callId, false) }) {
+                OutlinedButton(onClick = { CallManager.respondVideoUpgrade(videoUpgrade.callId, false) }) {
                     Text(stringResource(R.string.video_upgrade_decline))
                 }
             },
@@ -933,6 +938,7 @@ fun InCallScreen(
     if (disconnectError != null) {
         AlertDialog(
             onDismissRequest = onDismissDisconnectError,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             icon = {
                 Icon(
@@ -955,13 +961,13 @@ fun InCallScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = onDismissDisconnectError) {
+                Button(onClick = onDismissDisconnectError) {
                     Text(stringResource(android.R.string.ok))
                 }
             },
             dismissButton = if (disconnectError.showNetworkSettings) {
                 {
-                    TextButton(onClick = onOpenNetworkSettings) {
+                    OutlinedButton(onClick = onOpenNetworkSettings) {
                         Text(stringResource(R.string.incall_error_open_network_settings))
                     }
                 }
@@ -982,6 +988,7 @@ private fun InCallPhoneAccountDialog(
 
     AlertDialog(
         onDismissRequest = onCancel,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(28.dp),
         title = {
             Text(
@@ -990,7 +997,7 @@ private fun InCallPhoneAccountDialog(
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (selection.number.isNotBlank()) {
                     Text(
                         text = selection.number,
@@ -998,13 +1005,14 @@ private fun InCallPhoneAccountDialog(
                             fontFeatureSettings = "tnum",
                         ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
                     )
                 }
-                selection.options.forEach { sim ->
+                selection.options.forEachIndexed { idx, sim ->
                     Surface(
                         onClick = { onSelect(sim.handle, rememberDefault) },
-                        shape = RoundedCornerShape(18.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = md3eSegmentedShape(idx, selection.options.size),
+                        color = MaterialTheme.colorScheme.surfaceBright,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(
@@ -1018,7 +1026,7 @@ private fun InCallPhoneAccountDialog(
                                 imageVector = Icons.Rounded.SimCard,
                                 contentDescription = null,
                                 tint = sim.accentColor?.let { Color(it) }
-                                    ?: MaterialTheme.colorScheme.primary,
+                                    ?: MaterialTheme.colorScheme.simSlotAccent(sim.slotIndex),
                             )
                             Column {
                                 Text(
@@ -1056,7 +1064,7 @@ private fun InCallPhoneAccountDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onCancel) {
+            OutlinedButton(onClick = onCancel) {
                 Text(stringResource(R.string.post_dial_cancel))
             }
         },
@@ -1271,14 +1279,14 @@ private fun CallerHeaderSection(
         if (!call.callerIdLabel.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(6.dp))
             val cidBg = when {
-                call.callerIdIsRisk -> AviumDialerColors.CallRed.copy(alpha = 0.28f)
-                call.callerIdIsVerified -> AviumDialerColors.CallGreenBright.copy(alpha = 0.22f)
-                else -> Color.White.copy(alpha = 0.16f)
+                call.callerIdIsRisk -> MaterialTheme.colorScheme.errorContainer
+                call.callerIdIsVerified -> MaterialTheme.colorScheme.tertiaryContainer
+                else -> MaterialTheme.colorScheme.surfaceContainerHigh
             }
             val cidFg = when {
-                call.callerIdIsRisk -> Color(0xFFFFB4AB)
-                call.callerIdIsVerified -> AviumDialerColors.CallGreenBright
-                else -> Color.White.copy(alpha = 0.92f)
+                call.callerIdIsRisk -> MaterialTheme.colorScheme.onErrorContainer
+                call.callerIdIsVerified -> MaterialTheme.colorScheme.onTertiaryContainer
+                else -> MaterialTheme.colorScheme.onSurface
             }
             val cidIcon = when {
                 call.callerIdIsRisk -> Icons.Rounded.Warning
@@ -1324,9 +1332,9 @@ private fun CallerHeaderSection(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = when {
-                    isActive -> AviumDialerColors.CallGreenBright.copy(alpha = 0.18f)
-                    isEnded -> AviumDialerColors.CallRed.copy(alpha = 0.22f)
-                    else -> Color.White.copy(alpha = 0.12f)
+                    isActive -> MaterialTheme.colorScheme.primaryContainer
+                    isEnded -> MaterialTheme.colorScheme.errorContainer
+                    else -> MaterialTheme.colorScheme.surfaceContainerHigh
                 },
             ) {
                 Text(
@@ -1335,9 +1343,9 @@ private fun CallerHeaderSection(
                         fontFeatureSettings = "tnum",
                     ),
                     color = when {
-                        isActive -> AviumDialerColors.CallGreenBright
-                        isEnded -> Color(0xFFFFB4AB)
-                        else -> Color.White
+                        isActive -> MaterialTheme.colorScheme.onPrimaryContainer
+                        isEnded -> MaterialTheme.colorScheme.onErrorContainer
+                        else -> MaterialTheme.colorScheme.onSurface
                     },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1347,11 +1355,7 @@ private fun CallerHeaderSection(
 
             if (call.simSlotIndex != null || !call.simLabel.isNullOrBlank()) {
                 val simColor = call.simAccentColor?.let { Color(it) }
-                    ?: when (call.simSlotIndex) {
-                        1 -> Color(0xFF4C9AFF)
-                        2 -> Color(0xFF26A69A)
-                        else -> Color.White.copy(alpha = 0.88f)
-                    }
+                    ?: MaterialTheme.colorScheme.simSlotAccent(call.simSlotIndex)
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = Color.White.copy(alpha = 0.14f),
@@ -1515,8 +1519,8 @@ private fun IncomingCallControls(
                 Surface(
                     onClick = onDecline,
                     shape = RoundedCornerShape(34.dp),
-                    color = AviumDialerColors.CallRed,
-                    contentColor = Color.White,
+                    color = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
                     shadowElevation = 6.dp,
                     modifier = Modifier
                         .widthIn(max = pillMaxWidth)
@@ -1584,8 +1588,8 @@ private fun IncomingCallControls(
                 Surface(
                     onClick = if (isVideoCall) onAnswerVideo else onAnswerAudio,
                     shape = RoundedCornerShape(34.dp),
-                    color = AviumDialerColors.CallGreen,
-                    contentColor = Color.White,
+                    color = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     shadowElevation = 6.dp,
                     modifier = Modifier
                         .scale(answerScale)
@@ -1907,7 +1911,7 @@ private fun VideoCallOverlayContent(
                     .height(pipHeight)
                     .clip(RoundedCornerShape(22.dp))
                     .border(1.5.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(22.dp))
-                    .background(Color(0xFF1A1F2B)),
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
                 AndroidView(
                     factory = { ctx ->
@@ -1994,7 +1998,7 @@ private fun VideoCallOverlayContent(
                             Text(
                                 text = "● $recText",
                                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
-                                color = AviumDialerColors.CallRed,
+                                color = MaterialTheme.colorScheme.error,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -2130,8 +2134,8 @@ private fun VideoCallOverlayContent(
                 Surface(
                     onClick = onHangUp,
                     shape = RoundedCornerShape(32.dp),
-                    color = AviumDialerColors.CallRed,
-                    contentColor = Color.White,
+                    color = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
                     shadowElevation = 6.dp,
                     modifier = Modifier
                         .width(if (isNarrowWidth) 116.dp else 132.dp)
@@ -2169,14 +2173,14 @@ private fun InCallPillActionButton(
         label = "incall_btn_corner",
     )
     val bg = when {
-        dangerActive -> AviumDialerColors.CallRed
+        dangerActive -> MaterialTheme.colorScheme.error
         active -> MaterialTheme.colorScheme.secondaryContainer
-        else -> AviumDialerColors.InCallButtonSurface
+        else -> MaterialTheme.colorScheme.surfaceContainerHigh
     }
     val fg = when {
-        dangerActive -> Color.White
+        dangerActive -> MaterialTheme.colorScheme.onError
         active -> MaterialTheme.colorScheme.onSecondaryContainer
-        else -> AviumDialerColors.InCallButtonContent
+        else -> MaterialTheme.colorScheme.onSurface
     }
     val iconSize = when {
         buttonSize < 50.dp -> 22.dp
@@ -2301,9 +2305,9 @@ private fun InCallDtmfSection(
                             onPress = { onDigit(digit.first()) },
                             modifier = Modifier.weight(1f),
                             height = keyHeight,
-                            containerColor = AviumDialerColors.InCallButtonSurface,
-                            contentColor = Color.White,
-                            subLabelColor = Color.White.copy(alpha = 0.65f),
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            subLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -2392,7 +2396,7 @@ private fun AudioRouteRow(
         containerColor = if (selected) {
             MaterialTheme.colorScheme.secondaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceContainerHigh
+            MaterialTheme.colorScheme.surfaceBright
         },
     ) {
         Row(
@@ -2484,7 +2488,7 @@ private fun ConferenceParticipantRow(
 ) {
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = MaterialTheme.colorScheme.surfaceBright,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -2538,8 +2542,8 @@ private fun ConferenceParticipantRow(
                 Surface(
                     onClick = onDisconnect,
                     shape = CircleShape,
-                    color = AviumDialerColors.CallRed.copy(alpha = 0.16f),
-                    contentColor = AviumDialerColors.CallRed,
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.size(40.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -2904,8 +2908,8 @@ private fun VideoCrbtContent(
                     Surface(
                         onClick = onHangUp,
                         shape = RoundedCornerShape(32.dp),
-                        color = AviumDialerColors.CallRed,
-                        contentColor = Color.White,
+                        color = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
                         shadowElevation = 6.dp,
                         modifier = Modifier
                             .width(if (isNarrowWidth) 116.dp else 132.dp)
@@ -2931,6 +2935,7 @@ private fun VideoCrbtContent(
                 showFirstTimeDisableConfirm = false
                 onDismissFirstTimeTip()
             },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             icon = {
                 Icon(
@@ -2942,7 +2947,7 @@ private fun VideoCrbtContent(
             title = { Text(stringResource(R.string.crbt_first_time_dialog_title)) },
             text = { Text(stringResource(R.string.crbt_first_time_dialog_message)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showFirstTimeDisableConfirm = false
                         onDisableCrbtForever()
@@ -2952,7 +2957,7 @@ private fun VideoCrbtContent(
                 }
             },
             dismissButton = {
-                TextButton(
+                OutlinedButton(
                     onClick = {
                         showFirstTimeDisableConfirm = false
                         onDismissFirstTimeTip()
@@ -2967,6 +2972,7 @@ private fun VideoCrbtContent(
     if (showDisableMenu) {
         AlertDialog(
             onDismissRequest = { showDisableMenu = false },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             icon = {
                 Icon(
@@ -2978,7 +2984,7 @@ private fun VideoCrbtContent(
             title = { Text(stringResource(R.string.crbt_close_dialog_title)) },
             text = { Text(stringResource(R.string.crbt_close_dialog_message)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showDisableMenu = false
                         onDisableCrbtForever()
@@ -2988,7 +2994,7 @@ private fun VideoCrbtContent(
                 }
             },
             dismissButton = {
-                TextButton(
+                OutlinedButton(
                     onClick = {
                         showDisableMenu = false
                         onHideCrbt()

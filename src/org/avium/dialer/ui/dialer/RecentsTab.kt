@@ -95,6 +95,7 @@ import org.avium.dialer.ui.components.ExpressiveCallCircleButton
 import org.avium.dialer.ui.components.ExpressiveSegmentedItemSurface
 import org.avium.dialer.ui.components.SimSlotIcon
 import org.avium.dialer.ui.theme.AviumDialerColors
+import org.avium.dialer.ui.theme.simSlotAccent
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -329,12 +330,12 @@ fun RecentsTab(
                             }
                             Text(
                                 text = stringResource(headerRes),
-                                style = MaterialTheme.typography.titleMediumEmphasized,
+                                style = MaterialTheme.typography.labelLargeEmphasized,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(
-                                    start = 12.dp,
-                                    top = if (groupIdx == 0) 6.dp else 16.dp,
-                                    bottom = 6.dp,
+                                    start = 8.dp,
+                                    top = if (groupIdx == 0) 8.dp else 20.dp,
+                                    bottom = 8.dp,
                                 ),
                             )
                         }
@@ -537,7 +538,7 @@ private fun CallLogCard(
         index = index,
         count = groupSize,
         onClick = onClick,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
     ) {
         Row(
             modifier = Modifier
@@ -626,11 +627,7 @@ private fun CallLogCard(
                     if (hasMultipleSims && (entry.simSlotIndex != null || !entry.simLabel.isNullOrBlank())) {
                         val slot = entry.simSlotIndex ?: 1
                         val simColor = entry.simAccentColor?.let { Color(it) }
-                            ?: when (slot) {
-                                1 -> Color(0xFF1A73E8)
-                                2 -> Color(0xFF00897B)
-                                else -> Color(0xFFE65100)
-                            }
+                            ?: MaterialTheme.colorScheme.simSlotAccent(slot)
                         SimSlotIcon(
                             slotIndex = slot,
                             tint = simColor,
@@ -682,7 +679,7 @@ fun EmptyStateCard(
 ) {
     Surface(
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = MaterialTheme.colorScheme.surfaceBright,
         modifier = modifier,
     ) {
         Column(

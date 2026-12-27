@@ -253,12 +253,12 @@ fun ContactsTab(
                     item(key = "section_$letter") {
                         Text(
                             text = letter,
-                            style = MaterialTheme.typography.titleMediumEmphasized,
+                            style = MaterialTheme.typography.labelLargeEmphasized,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(
-                                start = 12.dp,
-                                top = if (groupIdx == 0) 6.dp else 16.dp,
-                                bottom = 6.dp,
+                                start = 8.dp,
+                                top = if (groupIdx == 0) 8.dp else 20.dp,
+                                bottom = 8.dp,
                             ),
                         )
                     }
@@ -465,7 +465,7 @@ private fun ContactRowCard(
         index = index,
         count = groupSize,
         onClick = onRowClick,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
     ) {
         Row(
             modifier = Modifier

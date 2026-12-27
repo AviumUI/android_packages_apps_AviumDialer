@@ -394,4 +394,7 @@
     <string name="avium_ptr_release">松开刷新</string>
     <string name="avium_ptr_refreshing">正在刷新…</string>
     <string name="avium_ptr_done">已更新</string>
+    <string name="settings_section_calling_protection">通话与防护</string>
+    <string name="settings_section_calls_audio">声音与通话体验</string>
+    <string name="settings_section_history">通话记录</string>
 </resources>

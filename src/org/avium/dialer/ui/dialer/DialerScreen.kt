@@ -85,12 +85,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -133,7 +133,9 @@ import org.avium.dialer.telecom.CallStatus
 import org.avium.dialer.telecom.InCallUiState
 import org.avium.dialer.ui.components.CallFormatting
 import org.avium.dialer.ui.components.ExpressivePressSurface
+import org.avium.dialer.ui.components.md3eSegmentedShape
 import org.avium.dialer.ui.theme.AviumDialerColors
+import org.avium.dialer.ui.theme.simSlotAccent
 import kotlin.math.roundToInt
 import org.avium.dialer.viewmodel.DialerViewModel
 import java.util.Locale
@@ -249,7 +251,7 @@ fun DialerScreen(
     }
 
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         snackbarHost = {
             SnackbarHost(
                 hostState = snackbarHostState,
@@ -726,6 +728,7 @@ fun DialerScreen(
         }
         AlertDialog(
             onDismissRequest = dismissError,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             icon = {
                 Icon(
@@ -772,13 +775,13 @@ fun DialerScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = dismissError) {
+                Button(onClick = dismissError) {
                     Text(stringResource(R.string.dialog_got_it))
                 }
             },
             dismissButton = if (activeError.showNetworkSettings) {
                 {
-                    TextButton(
+                    OutlinedButton(
                         onClick = {
                             dismissError()
                             onOpenNetworkSettings()
@@ -813,6 +816,7 @@ private fun ContactNumberPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(28.dp),
         title = {
             Text(
@@ -823,28 +827,29 @@ private fun ContactNumberPickerDialog(
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = stringResource(R.string.choose_number_copy_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp),
                 )
                 val entries = remember(contact) {
                     contact.labeledNumbers.ifEmpty {
                         contact.allNumbers.map { ContactPhoneNumber(it) }
                     }
                 }
-                entries.forEach { entry ->
+                entries.forEachIndexed { idx, entry ->
                     val rawNumber = entry.number
                     val formatted = remember(rawNumber) {
                         runCatching { PhoneNumberUtils.formatNumber(rawNumber, countryIso) ?: rawNumber }
                             .getOrDefault(rawNumber)
                     }
-                    val rowShape = RoundedCornerShape(18.dp)
+                    val rowShape = md3eSegmentedShape(idx, entries.size)
                     val rowInteraction = remember(rawNumber) { MutableInteractionSource() }
                     Surface(
                         shape = rowShape,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        color = MaterialTheme.colorScheme.surfaceBright,
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(rowShape)
@@ -910,7 +915,7 @@ private fun ContactNumberPickerDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            OutlinedButton(onClick = onDismiss) {
                 Text(stringResource(R.string.post_dial_cancel))
             }
         },
@@ -942,7 +947,7 @@ private fun ExpressiveSearchBar(
     }
     Surface(
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = MaterialTheme.colorScheme.surfaceBright,
         modifier = modifier
             .fillMaxWidth()
             .height(52.dp),
@@ -1378,6 +1383,7 @@ private fun SimPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(28.dp),
         title = {
             Text(
@@ -1386,20 +1392,20 @@ private fun SimPickerDialog(
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = number,
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontFeatureSettings = "tnum",
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp),
                 )
-                Spacer(modifier = Modifier.height(4.dp))
-                simAccounts.forEach { sim ->
+                simAccounts.forEachIndexed { idx, sim ->
                     Surface(
                         onClick = { onSelect(sim) },
-                        shape = RoundedCornerShape(18.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = md3eSegmentedShape(idx, simAccounts.size),
+                        color = MaterialTheme.colorScheme.surfaceBright,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(
@@ -1413,7 +1419,7 @@ private fun SimPickerDialog(
                                 imageVector = Icons.Rounded.SimCard,
                                 contentDescription = null,
                                 tint = sim.accentColor?.let { Color(it) }
-                                    ?: MaterialTheme.colorScheme.primary,
+                                    ?: MaterialTheme.colorScheme.simSlotAccent(sim.slotIndex),
                             )
                             Column {
                                 Text(
@@ -1434,7 +1440,7 @@ private fun SimPickerDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            OutlinedButton(onClick = onDismiss) {
                 Text(stringResource(R.string.post_dial_cancel))
             }
         },

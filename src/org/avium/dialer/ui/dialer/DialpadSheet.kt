@@ -41,7 +41,6 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Message
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.Phone
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -79,6 +78,7 @@ import org.avium.dialer.ui.components.ExpressiveSegmentedItemSurface
 import org.avium.dialer.ui.components.MorphingDialpadKey
 import org.avium.dialer.ui.components.SimSlotIcon
 import org.avium.dialer.ui.theme.AviumDialerColors
+import org.avium.dialer.ui.theme.simSlotAccent
 import java.util.Locale
 
 private data class KeypadKeySpec(
@@ -190,8 +190,8 @@ fun DialpadSheet(
 
     Surface(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        tonalElevation = 6.dp,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        tonalElevation = 0.dp,
         shadowElevation = 8.dp,
         modifier = modifier
             .widthIn(max = 460.dp)
@@ -465,13 +465,7 @@ fun DialpadSheet(
                 }
             }
 
-            HorizontalDivider(
-                modifier = Modifier.padding(
-                    horizontal = if (isNarrow) 16.dp else 24.dp,
-                    vertical = if (compactHeight) 2.dp else 4.dp,
-                ),
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
-            )
+            Spacer(modifier = Modifier.height(if (compactHeight) 4.dp else 8.dp))
 
             // 3x4 Morphing MD3E Keypad Grid
             Column(
@@ -527,6 +521,7 @@ fun DialpadSheet(
                                 onLongPress = longPressAction,
                                 modifier = Modifier.weight(1f),
                                 height = keyHeight,
+                                containerColor = MaterialTheme.colorScheme.surfaceBright,
                             )
                         }
                     }
@@ -546,12 +541,19 @@ fun DialpadSheet(
                 ) {
                     simAccounts.forEach { sim ->
                         val simColor = sim.accentColor?.let { Color(it) }
-                            ?: if (sim.slotIndex == 1) Color(0xFF1A73E8) else Color(0xFF00897B)
+                            ?: MaterialTheme.colorScheme.simSlotAccent(sim.slotIndex)
+                        val simContentColor = if (sim.accentColor != null) {
+                            Color.White
+                        } else if (sim.slotIndex == 1) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onTertiary
+                        }
                         ExpressivePressSurface(
                             onClick = { onCallWithSim(digits, sim.handle) },
                             shape = RoundedCornerShape(28.dp),
                             color = simColor,
-                            contentColor = Color.White,
+                            contentColor = simContentColor,
                             pressedScale = 0.94f,
                             hapticType = HapticFeedbackType.LongPress,
                             modifier = Modifier
@@ -567,7 +569,7 @@ fun DialpadSheet(
                             ) {
                                 SimSlotIcon(
                                     slotIndex = sim.slotIndex,
-                                    tint = Color.White,
+                                    tint = simContentColor,
                                     digitColor = simColor,
                                     size = 20.dp,
                                 )
@@ -576,7 +578,7 @@ fun DialpadSheet(
                                     text = sim.label,
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White,
+                                    color = simContentColor,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
