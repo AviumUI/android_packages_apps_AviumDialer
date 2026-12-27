@@ -48,6 +48,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Contacts
 import androidx.compose.material.icons.rounded.Close
@@ -87,10 +88,12 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -193,23 +196,24 @@ fun DialerSettingsSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = 16.dp)
                 .padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 text = stringResource(R.string.settings_title),
                 style = MaterialTheme.typography.headlineSmallEmphasized,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp),
             )
+
+            SettingsCategoryHeader(stringResource(R.string.settings_section_calling_protection))
 
             // Calling & Protection group (MD3E Segmented List; Default App hidden when already default)
             val activeSpamRuleCount = listOf(
@@ -297,6 +301,8 @@ fun DialerSettingsSheet(
                 )
             }
 
+            SettingsCategoryHeader(stringResource(R.string.settings_section_calls_audio))
+
             // Sound, Video CRBT, Quick Replies & Call Recordings (MD3E Segmented List)
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -356,6 +362,8 @@ fun DialerSettingsSheet(
                 )
             }
 
+            SettingsCategoryHeader(stringResource(R.string.settings_section_history))
+
             // History management group
             SettingsNavRow(
                 index = 0,
@@ -410,25 +418,27 @@ fun DialerSettingsSheet(
     if (showClearHistoryConfirm) {
         AlertDialog(
             onDismissRequest = { showClearHistoryConfirm = false },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.settings_clear_history_confirm_title)) },
             text = { Text(stringResource(R.string.settings_clear_history_confirm_message)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showClearHistoryConfirm = false
                         onClearCallHistory()
                         onDismiss()
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.settings_clear_history_action),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(stringResource(R.string.settings_clear_history_action))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showClearHistoryConfirm = false }) {
+                OutlinedButton(onClick = { showClearHistoryConfirm = false }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },
@@ -563,7 +573,7 @@ fun BlockedNumbersSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Box(
             modifier = Modifier
@@ -663,8 +673,8 @@ fun BlockedNumbersSheet(
 
                 if (!canManageBlockedNumbers) {
                     Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surfaceBright,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 24.dp),
@@ -727,7 +737,7 @@ fun BlockedNumbersSheet(
                                 },
                                 shapes = tabShapes,
                                 colors = ToggleButtonDefaults.filledTonalToggleButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    containerColor = MaterialTheme.colorScheme.surfaceBright,
                                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                     checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                                     checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -922,7 +932,7 @@ fun BlockedNumbersSheet(
                                     color = if (isActive) {
                                         MaterialTheme.colorScheme.errorContainer
                                     } else {
-                                        MaterialTheme.colorScheme.surfaceContainerHigh
+                                        MaterialTheme.colorScheme.surfaceBright
                                     },
                                     contentColor = if (isActive) {
                                         MaterialTheme.colorScheme.onErrorContainer
@@ -964,7 +974,7 @@ fun BlockedNumbersSheet(
                     if (selectedTab == 0 && blockedNumbers.size >= 4) {
                         Surface(
                             shape = RoundedCornerShape(22.dp),
-                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            color = MaterialTheme.colorScheme.surfaceBright,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(44.dp),
@@ -1040,8 +1050,8 @@ fun BlockedNumbersSheet(
                             if (filteredBlockedNumbers.isEmpty()) {
                                 item(key = "blocked_empty") {
                                     Surface(
-                                        shape = RoundedCornerShape(22.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        shape = RoundedCornerShape(20.dp),
+                                        color = MaterialTheme.colorScheme.surfaceBright,
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(vertical = 8.dp),
@@ -1065,13 +1075,14 @@ fun BlockedNumbersSheet(
                                     val matchedName = contactNameByKey[normalizeBlockedCompareKey(item.originalNumber)]
                                     Surface(
                                         shape = ListItemDefaults.segmentedShapes(index = idx, count = filteredBlockedNumbers.size).shape,
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        color = MaterialTheme.colorScheme.surfaceBright,
                                         modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                                                .heightIn(min = 72.dp)
+                                                .padding(horizontal = 16.dp, vertical = 12.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                                         ) {
@@ -1138,8 +1149,8 @@ fun BlockedNumbersSheet(
                             if (blockedPrefixes.isEmpty()) {
                                 item(key = "blocked_prefixes_empty") {
                                     Surface(
-                                        shape = RoundedCornerShape(22.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        shape = RoundedCornerShape(20.dp),
+                                        color = MaterialTheme.colorScheme.surfaceBright,
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(vertical = 8.dp),
@@ -1162,13 +1173,14 @@ fun BlockedNumbersSheet(
                                 ) { idx, prefix ->
                                     Surface(
                                         shape = ListItemDefaults.segmentedShapes(index = idx, count = blockedPrefixes.size).shape,
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        color = MaterialTheme.colorScheme.surfaceBright,
                                         modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                                                .heightIn(min = 72.dp)
+                                                .padding(horizontal = 16.dp, vertical = 12.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                                         ) {
@@ -1232,8 +1244,8 @@ fun BlockedNumbersSheet(
                             if (blockedCallLogs.isEmpty()) {
                                 item(key = "blocked_logs_empty") {
                                     Surface(
-                                        shape = RoundedCornerShape(22.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        shape = RoundedCornerShape(20.dp),
+                                        color = MaterialTheme.colorScheme.surfaceBright,
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(vertical = 8.dp),
@@ -1265,13 +1277,14 @@ fun BlockedNumbersSheet(
                                     }
                                     Surface(
                                         shape = ListItemDefaults.segmentedShapes(index = idx, count = blockedCallLogs.size).shape,
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        color = MaterialTheme.colorScheme.surfaceBright,
                                         modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                                                .heightIn(min = 72.dp)
+                                                .padding(horizontal = 16.dp, vertical = 12.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                                         ) {
@@ -1361,6 +1374,7 @@ fun BlockedNumbersSheet(
     if (showRecentPicker) {
         AlertDialog(
             onDismissRequest = { showRecentPicker = false },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.blocked_pick_from_recents)) },
             text = {
@@ -1383,12 +1397,12 @@ fun BlockedNumbersSheet(
                                 index = idx,
                                 count = recentBlockableCandidates.size,
                                 outerRadius = 20.dp,
-                                innerRadius = 6.dp,
+                                innerRadius = 4.dp,
                                 onClick = {
                                     onAddBlockedNumber(entry.number)
                                     showRecentPicker = false
                                 },
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                containerColor = MaterialTheme.colorScheme.surfaceBright,
                             ) {
                                 Row(
                                     modifier = Modifier
@@ -1430,7 +1444,7 @@ fun BlockedNumbersSheet(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showRecentPicker = false }) {
+                OutlinedButton(onClick = { showRecentPicker = false }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },
@@ -1459,7 +1473,7 @@ private fun SpamProtectionSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             modifier = Modifier
@@ -1554,6 +1568,17 @@ private fun SpamProtectionSheet(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun SettingsCategoryHeader(title: String) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.labelLargeEmphasized,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 8.dp, top = 20.dp, bottom = 8.dp),
+    )
+}
+
 @Composable
 private fun SettingsSwitchRow(
     index: Int,
@@ -1569,11 +1594,12 @@ private fun SettingsSwitchRow(
         index = index,
         count = groupSize,
         onClick = { onCheckedChange(!checked) },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 72.dp)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1603,6 +1629,18 @@ private fun SettingsSwitchRow(
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     onCheckedChange(it)
                 },
+                thumbContent = {
+                    Icon(
+                        imageVector = if (checked) Icons.Rounded.Check else Icons.Rounded.Close,
+                        contentDescription = null,
+                        tint = if (checked) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHighest
+                        },
+                        modifier = Modifier.size(SwitchDefaults.IconSize),
+                    )
+                },
             )
         }
     }
@@ -1624,12 +1662,13 @@ private fun SettingsNavRow(
         index = index,
         count = groupSize,
         onClick = onClick,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .heightIn(min = 72.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -1864,7 +1903,7 @@ private fun CallRecordingsSheet(
         },
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Box(
             modifier = Modifier
@@ -1931,8 +1970,8 @@ private fun CallRecordingsSheet(
 
                 if (recordings.isEmpty()) {
                     Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surfaceBright,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 24.dp),
@@ -2006,7 +2045,7 @@ private fun CallRecordingsSheet(
                                 color = if (isActive) {
                                     MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceContainerHigh
+                                    MaterialTheme.colorScheme.surfaceBright
                                 },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -2194,6 +2233,7 @@ private fun CallRecordingsSheet(
     if (targetDelete != null) {
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.recordings_delete_confirm_title)) },
             text = {
@@ -2205,21 +2245,22 @@ private fun CallRecordingsSheet(
                 )
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         if (activeId == targetDelete.id) releasePlayer()
                         onDelete(targetDelete.uri)
                         pendingDelete = null
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.recordings_delete_action),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(stringResource(R.string.recordings_delete_action))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) {
+                OutlinedButton(onClick = { pendingDelete = null }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },
@@ -2264,7 +2305,7 @@ private fun QuickRepliesSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Box(
             modifier = Modifier
@@ -2422,11 +2463,12 @@ private fun QuickRepliesSheet(
                             index = idx,
                             count = quickReplies.size,
                             onClick = { editingIndex = idx },
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            containerColor = MaterialTheme.colorScheme.surfaceBright,
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .heightIn(min = 72.dp)
                                     .padding(start = 16.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -2472,6 +2514,7 @@ private fun QuickRepliesSheet(
         var draft by remember(editingIndex) { mutableStateOf(quickReplies[editingIndex]) }
         AlertDialog(
             onDismissRequest = { editingIndex = -1 },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.settings_quick_response_edit_title)) },
             text = {
@@ -2485,7 +2528,7 @@ private fun QuickRepliesSheet(
                 )
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         if (draft.isNotBlank()) {
                             onUpdate(editingIndex, draft)
@@ -2498,7 +2541,7 @@ private fun QuickRepliesSheet(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { editingIndex = -1 }) {
+                OutlinedButton(onClick = { editingIndex = -1 }) {
                     Text(stringResource(R.string.post_dial_cancel))
                 }
             },

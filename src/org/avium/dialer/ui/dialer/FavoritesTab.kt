@@ -130,7 +130,7 @@ private fun FavoriteContactCard(
     ExpressivePressSurface(
         onClick = onOpenDetail,
         shape = RoundedCornerShape(26.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = MaterialTheme.colorScheme.surfaceBright,
         pressedScale = 0.96f,
         modifier = Modifier.fillMaxWidth(),
     ) {

@@ -1,8 +1,11 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package org.avium.dialer.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
@@ -24,10 +27,12 @@ object AviumDialerColors {
     val CallGreen = Color(0xFF1E8E3E)
     val CallGreenBright = Color(0xFF30D158)
     val CallRed = Color(0xFFDC362E)
-    val InCallBgTop = Color(0xFF161D27)
-    val InCallBgBottom = Color(0xFF0D1117)
-    val InCallButtonSurface = Color(0xFF252A34)
-    val InCallButtonContent = Color(0xFFE6E9F2)
+}
+
+fun ColorScheme.simSlotAccent(slotIndex: Int?): Color = when (slotIndex) {
+    1 -> primary
+    2 -> tertiary
+    else -> secondary
 }
 
 private val FallbackLightColorScheme = lightColorScheme(
@@ -49,6 +54,7 @@ private val FallbackLightColorScheme = lightColorScheme(
     onSurface = Color(0xFF181C24),
     surfaceVariant = Color(0xFFE1E2EC),
     onSurfaceVariant = Color(0xFF444854),
+    surfaceBright = Color(0xFFF8F9FF),
     surfaceContainerLowest = Color(0xFFFFFFFF),
     surfaceContainerLow = Color(0xFFF1F3FC),
     surfaceContainer = Color(0xFFEAEEF9),
@@ -81,6 +87,7 @@ private val FallbackDarkColorScheme = darkColorScheme(
     onSurface = Color(0xFFE2E4EC),
     surfaceVariant = Color(0xFF44474F),
     onSurfaceVariant = Color(0xFFC3C7D4),
+    surfaceBright = Color(0xFF373B46),
     surfaceContainerLowest = Color(0xFF0C0E13),
     surfaceContainerLow = Color(0xFF191C22),
     surfaceContainer = Color(0xFF1D2027),
@@ -154,6 +161,65 @@ private val AviumDialerTypography = Typography(
         fontSize = 11.sp,
         lineHeight = 14.sp,
         fontWeight = FontWeight.Medium,
+    ),
+    displayLargeEmphasized = TextStyle(
+        fontSize = 57.sp,
+        lineHeight = 64.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.5).sp,
+    ),
+    displayMediumEmphasized = TextStyle(
+        fontSize = 45.sp,
+        lineHeight = 52.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.4).sp,
+    ),
+    displaySmallEmphasized = TextStyle(
+        fontSize = 36.sp,
+        lineHeight = 44.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.4).sp,
+    ),
+    headlineLargeEmphasized = TextStyle(
+        fontSize = 32.sp,
+        lineHeight = 40.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.3).sp,
+    ),
+    headlineMediumEmphasized = TextStyle(
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.25).sp,
+    ),
+    headlineSmallEmphasized = TextStyle(
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.2).sp,
+    ),
+    titleLargeEmphasized = TextStyle(
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.15).sp,
+    ),
+    titleMediumEmphasized = TextStyle(
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+        fontWeight = FontWeight.Bold,
+    ),
+    titleSmallEmphasized = TextStyle(
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 0.1.sp,
+    ),
+    labelLargeEmphasized = TextStyle(
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 0.1.sp,
     ),
 )
 

@@ -394,4 +394,7 @@
     <string name="avium_ptr_release">Release to refresh</string>
     <string name="avium_ptr_refreshing">Refreshing…</string>
     <string name="avium_ptr_done">Updated</string>
+    <string name="settings_section_calling_protection">Calling &amp; protection</string>
+    <string name="settings_section_calls_audio">Calls &amp; audio</string>
+    <string name="settings_section_history">Call history</string>
 </resources>
