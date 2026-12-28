@@ -1755,6 +1755,7 @@ private fun CallRecordingsSheet(
     }
 
     fun requestAudioFocus(): Boolean {
+        abandonAudioFocus()
         val am = audioManager ?: return true
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -1768,6 +1769,9 @@ private fun CallRecordingsSheet(
                 ) {
                     runCatching { player?.pause() }
                     isPlaying = false
+                    if (change == AudioManager.AUDIOFOCUS_LOSS) {
+                        abandonAudioFocus()
+                    }
                 }
             }
             .build()

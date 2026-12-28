@@ -431,6 +431,9 @@ object CallNotificationManager {
         if (prev != null && now - prev < BLOCKED_NOTIFY_DEDUPE_WINDOW_MS) {
             return
         }
+        recentBlockedNotifications.entries.removeIf { (_, ts) ->
+            now - ts >= BLOCKED_NOTIFY_DEDUPE_WINDOW_MS
+        }
         recentBlockedNotifications[dedupeKey] = now
 
         ensureChannels(context)

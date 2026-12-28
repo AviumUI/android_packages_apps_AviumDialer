@@ -107,6 +107,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -235,61 +236,65 @@ fun InCallScreen(
             .background(bgBrush),
     ) {
         if (isShowingCrbt && call != null) {
-            VideoCrbtContent(
-                call = call,
-                state = state,
-                showFirstTimeTip = state.showFirstTimeCrbtTip,
-                onDismissFirstTimeTip = { CallManager.dismissFirstTimeCrbtTip(keepEnabled = true) },
-                onAnswerAudio = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    CallManager.answer(call.id)
-                },
-                onDecline = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    CallManager.reject(call.id)
-                },
-                onQuickReply = { showQuickReplySheet = true },
-                onToggleMute = { CallManager.toggleMute() },
-                onAudioClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    if (hasExternalAudioRoute(state)) {
-                        showAudioSheet = true
-                    } else {
-                        CallManager.toggleSpeaker()
-                    }
-                },
-                onHideCrbt = { CallManager.dismissVideoCrbt(call.id, disablePermanently = false) },
-                onDisableCrbtForever = { CallManager.dismissVideoCrbt(call.id, disablePermanently = true) },
-                onHangUp = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    CallManager.disconnect(call.id)
-                },
-            )
+            key(call.id) {
+                VideoCrbtContent(
+                    call = call,
+                    state = state,
+                    showFirstTimeTip = state.showFirstTimeCrbtTip,
+                    onDismissFirstTimeTip = { CallManager.dismissFirstTimeCrbtTip(keepEnabled = true) },
+                    onAnswerAudio = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        CallManager.answer(call.id)
+                    },
+                    onDecline = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        CallManager.reject(call.id)
+                    },
+                    onQuickReply = { showQuickReplySheet = true },
+                    onToggleMute = { CallManager.toggleMute() },
+                    onAudioClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (hasExternalAudioRoute(state)) {
+                            showAudioSheet = true
+                        } else {
+                            CallManager.toggleSpeaker()
+                        }
+                    },
+                    onHideCrbt = { CallManager.dismissVideoCrbt(call.id, disablePermanently = false) },
+                    onDisableCrbtForever = { CallManager.dismissVideoCrbt(call.id, disablePermanently = true) },
+                    onHangUp = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        CallManager.disconnect(call.id)
+                    },
+                )
+            }
         } else if (isActiveVideoMode && call != null) {
-            VideoCallOverlayContent(
-                call = call,
-                state = state,
-                nowMillis = nowMillis,
-                showControls = showVideoOverlayControls,
-                onToggleControls = { showVideoOverlayControls = !showVideoOverlayControls },
-                onToggleMute = { CallManager.toggleMute() },
-                onToggleRecording = onToggleRecordingClick,
-                onSwitchCamera = { CallManager.switchVideoCamera(call.id) },
-                onToggleCamera = { CallManager.toggleCameraPause(call.id) },
-                onDowngradeToAudio = { CallManager.downgradeToAudio(call.id) },
-                onAudioClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    if (hasExternalAudioRoute(state)) {
-                        showAudioSheet = true
-                    } else {
-                        CallManager.toggleSpeaker()
-                    }
-                },
-                onHangUp = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    CallManager.disconnect(call.id)
-                },
-            )
+            key(call.id) {
+                VideoCallOverlayContent(
+                    call = call,
+                    state = state,
+                    nowMillis = nowMillis,
+                    showControls = showVideoOverlayControls,
+                    onToggleControls = { showVideoOverlayControls = !showVideoOverlayControls },
+                    onToggleMute = { CallManager.toggleMute() },
+                    onToggleRecording = onToggleRecordingClick,
+                    onSwitchCamera = { CallManager.switchVideoCamera(call.id) },
+                    onToggleCamera = { CallManager.toggleCameraPause(call.id) },
+                    onDowngradeToAudio = { CallManager.downgradeToAudio(call.id) },
+                    onAudioClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (hasExternalAudioRoute(state)) {
+                            showAudioSheet = true
+                        } else {
+                            CallManager.toggleSpeaker()
+                        }
+                    },
+                    onHangUp = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        CallManager.disconnect(call.id)
+                    },
+                )
+            }
         } else {
         Column(
             modifier = Modifier

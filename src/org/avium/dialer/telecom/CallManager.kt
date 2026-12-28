@@ -92,6 +92,7 @@ object CallManager {
     private val resolvedContacts = ConcurrentHashMap<String, ResolvedContact>()
     private val resolvedCallerIds = ConcurrentHashMap<String, CallerIdInfo>()
     private val resolvedLocations = ConcurrentHashMap<String, String>()
+    private val contactLookupJobs = ConcurrentHashMap<String, Job>()
 
     @Volatile
     private var activeDisplaySurface: Surface? = null
@@ -130,6 +131,10 @@ object CallManager {
             dtmfStopJob = null
             clearDisconnectedJob?.cancel()
             clearDisconnectedJob = null
+            statusBannerJob?.cancel()
+            statusBannerJob = null
+            contactLookupJobs.values.forEach { it.cancel() }
+            contactLookupJobs.clear()
 
             for ((id, call) in idToCall) {
                 callbacks[id]?.let { cb ->
@@ -137,7 +142,11 @@ object CallManager {
                 }
                 unregisterVideoCallback(id, call)
             }
+            activeDisplaySurface = null
+            activePreviewSurface = null
             stopRecordingInternal(notifySaved = true, showToast = true)
+            statusBannerJob?.cancel()
+            statusBannerJob = null
             callToId.clear()
             idToCall.clear()
             callbacks.clear()
@@ -259,12 +268,15 @@ object CallManager {
         callbacks.remove(id)?.let { cb ->
             runCatching { call.unregisterCallback(cb) }
         }
+        contactLookupJobs.remove(id)?.cancel()
         unregisterVideoCallback(id, call)
         callUsingFrontCamera.remove(id)
         peerVideoDims.remove(id)
         crbtDismissedCalls.remove(id)
         autoRecordTriggeredCalls.remove(id)
         if (idToCall.isEmpty()) {
+            statusBannerJob?.cancel()
+            statusBannerJob = null
             stopRecordingInternal(notifySaved = true, showToast = true)
         }
 
@@ -320,6 +332,8 @@ object CallManager {
                 val holdMs = if (!finalSnapshot.disconnectCauseLabel.isNullOrBlank()) 1500L else 850L
                 delay(holdMs)
                 if (idToCall.isEmpty()) {
+                    statusBannerJob?.cancel()
+                    statusBannerJob = null
                     _uiState.update { cur ->
                         cur.copy(
                             primaryCall = null,
@@ -327,6 +341,7 @@ object CallManager {
                             allCalls = emptyList(),
                             pendingPhoneAccountSelection = null,
                             postDialPrompt = null,
+                            statusBannerMessage = null,
                             dtmfTyped = "",
                         )
                     }
@@ -854,8 +869,12 @@ object CallManager {
             runCatching {
                 vc.setCamera(camId)
                 boundCameraId[id] = camId
-                activePreviewSurface?.let { vc.setPreviewSurface(it) }
-                activeDisplaySurface?.let { vc.setDisplaySurface(it) }
+                activePreviewSurface?.let { surface ->
+                    if (surface.isValid) vc.setPreviewSurface(surface) else activePreviewSurface = null
+                }
+                activeDisplaySurface?.let { surface ->
+                    if (surface.isValid) vc.setDisplaySurface(surface) else activeDisplaySurface = null
+                }
             }
         }
     }
@@ -1576,32 +1595,33 @@ object CallManager {
     }
 
     private fun lookupContactIfNeeded(id: String, call: Call) {
-        val ctx = inCallService ?: return
+        val appCtx = inCallService?.applicationContext ?: return
         val number = extractNumber(call)
         if (number.isBlank()) return
         val alreadyLookedUp = resolvedContacts.containsKey(id)
 
         // Immediate 0ms local attribution & caller-ID resolution
         if (!resolvedLocations.containsKey(id)) {
-            PhoneIntelligence.resolveAttribution(ctx, number)?.let { loc ->
+            PhoneIntelligence.resolveAttribution(appCtx, number)?.let { loc ->
                 resolvedLocations[id] = loc
             }
         }
         if (!resolvedCallerIds.containsKey(id)) {
-            PhoneIntelligence.resolveCallerId(ctx, number, isInContacts = alreadyLookedUp)?.let { cid ->
+            PhoneIntelligence.resolveCallerId(appCtx, number, isInContacts = alreadyLookedUp)?.let { cid ->
                 resolvedCallerIds[id] = cid
             }
         }
         if (alreadyLookedUp) return
 
-        scope.launch {
-            val lookup = if (ctx.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
+        contactLookupJobs.remove(id)?.cancel()
+        val job = scope.launch {
+            val lookup = if (appCtx.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
                 runCatching {
                     val uri = Uri.withAppendedPath(
                         ContactsContract.PhoneLookup.CONTENT_FILTER_URI,
                         Uri.encode(number),
                     )
-                    ctx.contentResolver.query(
+                    appCtx.contentResolver.query(
                         uri,
                         arrayOf(
                             ContactsContract.PhoneLookup.DISPLAY_NAME,
@@ -1625,12 +1645,14 @@ object CallManager {
                 null
             }
 
+            if (!idToCall.containsKey(id)) return@launch
+
             val isInContacts = lookup != null
             if (lookup != null) {
                 resolvedContacts[id] = lookup
-                CallNotificationManager.decodeAndCacheCircularBitmap(ctx, lookup.photoUri)
+                CallNotificationManager.decodeAndCacheCircularBitmap(appCtx, lookup.photoUri)
             }
-            val localCid = PhoneIntelligence.resolveCallerId(ctx, number, isInContacts = isInContacts)
+            val localCid = PhoneIntelligence.resolveCallerId(appCtx, number, isInContacts = isInContacts)
             if (localCid != null) {
                 resolvedCallerIds[id] = localCid
             } else {
@@ -1643,16 +1665,18 @@ object CallManager {
             }
 
             // Live background online enrichment while ringing / active (strict privacy gates inside PhoneIntelligence)
-            if (DialerPreferences.isOnlineLookupEnabled(ctx)) {
+            if (DialerPreferences.isOnlineLookupEnabled(appCtx)) {
                 var changed = false
-                if (PhoneIntelligence.fetchHlrGeoIfNeeded(ctx, number)) {
-                    PhoneIntelligence.resolveAttribution(ctx, number)?.let { loc ->
+                if (PhoneIntelligence.fetchHlrGeoIfNeeded(appCtx, number)) {
+                    if (!idToCall.containsKey(id)) return@launch
+                    PhoneIntelligence.resolveAttribution(appCtx, number)?.let { loc ->
                         resolvedLocations[id] = loc
                         changed = true
                     }
                 }
-                if (!isInContacts && PhoneIntelligence.fetchOnlineCallerIdIfNeeded(ctx, number, isInContacts = false)) {
-                    PhoneIntelligence.resolveCallerId(ctx, number, isInContacts = false)?.let { cid ->
+                if (!isInContacts && PhoneIntelligence.fetchOnlineCallerIdIfNeeded(appCtx, number, isInContacts = false)) {
+                    if (!idToCall.containsKey(id)) return@launch
+                    PhoneIntelligence.resolveCallerId(appCtx, number, isInContacts = false)?.let { cid ->
                         resolvedCallerIds[id] = cid
                         changed = true
                     }
@@ -1665,6 +1689,10 @@ object CallManager {
                     }
                 }
             }
+        }
+        contactLookupJobs[id] = job
+        job.invokeOnCompletion {
+            contactLookupJobs.remove(id, job)
         }
     }
 
